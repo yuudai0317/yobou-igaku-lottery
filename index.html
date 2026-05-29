@@ -3,915 +3,791 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>予防医学トークテーマくじ引き</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<title>雑談トークテーマくじ引き ☕</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --emerald-900:#064e3b;--emerald-800:#065f46;--emerald-700:#047857;
-  --emerald-600:#059669;--emerald-500:#10b981;--emerald-400:#34d399;
-  --emerald-300:#6ee7b7;--emerald-200:#a7f3d0;--emerald-100:#d1fae5;
-  --gold-500:#d4a853;--gold-400:#e2c07c;--gold-300:#f0dca8;
-  --cream:#faf7f0;--dark:#0a0f0d;
+  /* カフェ淡いブラウン パレット */
+  --espresso:#5b4636;   /* 濃いめ文字 */
+  --coffee:#7a5c44;
+  --mocha:#9c7a5b;
+  --latte:#c4a484;
+  --caramel:#cba16b;     /* アクセント */
+  --caramel-d:#b98a4f;
+  --milk:#f3e9dc;
+  --foam:#faf4ea;        /* 背景 */
+  --cream:#fffdf8;
+  --sugar:#e8d9c4;
 }
 html{font-size:16px}
 body{
   font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;
-  background:var(--dark);color:var(--cream);
+  background:var(--foam);color:var(--espresso);
   min-height:100vh;overflow-x:hidden;
   display:flex;flex-direction:column;align-items:center;
 }
 body::before{
   content:'';position:fixed;inset:0;
   background:
-    radial-gradient(ellipse 80% 60% at 20% 10%,rgba(6,78,59,.6),transparent),
-    radial-gradient(ellipse 60% 50% at 80% 90%,rgba(4,120,87,.4),transparent),
-    radial-gradient(ellipse 40% 40% at 50% 50%,rgba(16,185,129,.08),transparent);
+    radial-gradient(ellipse 70% 50% at 15% 0%,rgba(203,161,107,.22),transparent),
+    radial-gradient(ellipse 60% 50% at 90% 100%,rgba(156,122,91,.18),transparent),
+    linear-gradient(180deg,#faf4ea 0%,#f3e9dc 100%);
   pointer-events:none;z-index:0;
 }
-.noise{
-  position:fixed;inset:0;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-  opacity:.5;pointer-events:none;z-index:1;
+/* コーヒー豆の薄い模様 */
+.beans{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%235b4636'%3E%3Cellipse cx='30' cy='30' rx='10' ry='15' transform='rotate(35 30 30)'/%3E%3Cellipse cx='90' cy='80' rx='10' ry='15' transform='rotate(-25 90 80)'/%3E%3C/g%3E%3C/svg%3E");
 }
 .container{
   position:relative;z-index:2;
-  width:100%;max-width:800px;padding:2rem 1.5rem 3rem;
+  width:100%;max-width:820px;padding:2.2rem 1.4rem 3.5rem;
   display:flex;flex-direction:column;align-items:center;
 }
 
 /* Header */
-.header{text-align:center;margin-bottom:2.5rem;animation:fadeDown .8s ease-out}
+.header{text-align:center;margin-bottom:2rem;animation:fadeDown .8s ease-out}
 @keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
-.header-ornament{
-  display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:.8rem;
+.cup{
+  font-size:2.6rem;display:inline-block;line-height:1;
+  filter:drop-shadow(0 4px 6px rgba(122,92,68,.25));
+  animation:steam 3s ease-in-out infinite;
 }
-.ornament-line{
-  width:60px;height:1px;
-  background:linear-gradient(90deg,transparent,var(--gold-500),transparent);
-}
-.ornament-diamond{
-  width:8px;height:8px;background:var(--gold-500);
-  transform:rotate(45deg);flex-shrink:0;
-}
+@keyframes steam{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
 .header h1{
-  font-family:'Cormorant Garamond','Noto Serif JP',serif;
-  font-weight:300;font-size:clamp(1.4rem,4vw,2rem);
-  letter-spacing:.15em;color:var(--emerald-200);
-  margin-bottom:.4rem;
+  font-family:'Klee One','Noto Sans JP',serif;
+  font-weight:600;font-size:clamp(1.5rem,5vw,2.3rem);
+  letter-spacing:.06em;color:var(--coffee);
+  margin:.5rem 0 .3rem;
 }
 .header .subtitle{
-  font-family:'Cormorant Garamond',serif;
-  font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;
-  color:var(--gold-500);font-weight:400;
+  font-family:'Pacifico',cursive;
+  font-size:clamp(.95rem,3vw,1.2rem);
+  color:var(--caramel-d);font-weight:400;letter-spacing:.04em;
 }
 .header .topic-count{
-  font-size:.7rem;letter-spacing:.2em;color:var(--emerald-400);
-  margin-top:.6rem;opacity:.7;
+  font-size:.72rem;letter-spacing:.22em;color:var(--mocha);
+  margin-top:.7rem;
 }
+.header-ornament{
+  display:flex;align-items:center;justify-content:center;gap:.8rem;margin-top:.7rem;
+}
+.ornament-line{
+  width:50px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--caramel),transparent);
+}
+.ornament-dot{width:6px;height:6px;background:var(--caramel);border-radius:50%;}
 
 /* Category filter */
 .category-bar{
   display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;
-  margin-bottom:2rem;animation:fadeDown .8s ease-out .1s both;
+  margin-bottom:1.8rem;animation:fadeDown .8s ease-out .1s both;
 }
 .cat-btn{
-  padding:.4rem 1rem;border:1px solid rgba(212,168,83,.25);
-  background:rgba(6,78,59,.3);color:var(--emerald-200);
-  border-radius:100px;font-size:.7rem;letter-spacing:.1em;
-  cursor:pointer;transition:all .3s ease;
+  padding:.42rem 1rem;border:1px solid rgba(203,161,107,.4);
+  background:var(--cream);color:var(--coffee);
+  border-radius:100px;font-size:.72rem;letter-spacing:.03em;
+  cursor:pointer;transition:all .25s ease;
   font-family:'Noto Sans JP',sans-serif;
 }
-.cat-btn:hover{border-color:var(--gold-500);background:rgba(6,78,59,.5)}
+.cat-btn:hover{border-color:var(--caramel);background:var(--milk);transform:translateY(-1px)}
 .cat-btn.active{
-  border-color:var(--gold-500);background:rgba(212,168,83,.15);
-  color:var(--gold-400);box-shadow:0 0 20px rgba(212,168,83,.1);
+  border-color:var(--caramel-d);background:var(--caramel);
+  color:#fff;box-shadow:0 4px 12px rgba(185,138,79,.3);
 }
 
 /* Lottery Box */
 .lottery-box{
-  width:100%;max-width:600px;
-  background:linear-gradient(145deg,rgba(6,78,59,.4),rgba(6,95,70,.2));
-  border:1px solid rgba(212,168,83,.2);
-  border-radius:24px;padding:2.5rem 2rem;
+  width:100%;max-width:620px;
+  background:linear-gradient(155deg,var(--cream),var(--milk));
+  border:1px solid rgba(203,161,107,.35);
+  border-radius:26px;padding:2.6rem 2rem;
   position:relative;overflow:hidden;
-  box-shadow:0 20px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(212,168,83,.1);
+  box-shadow:0 18px 50px rgba(122,92,68,.18),inset 0 1px 0 rgba(255,255,255,.8);
   animation:fadeUp .8s ease-out .2s both;
 }
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 .lottery-box::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:1px;
-  background:linear-gradient(90deg,transparent,var(--gold-500),transparent);
+  content:'';position:absolute;top:-40%;right:-20%;
+  width:60%;height:120%;border-radius:50%;
+  background:radial-gradient(circle,rgba(203,161,107,.12),transparent 70%);
+  pointer-events:none;
 }
-.lottery-box::after{
-  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(212,168,83,.3),transparent);
+.box-label{
+  text-align:center;font-family:'Pacifico',cursive;
+  font-size:.85rem;color:var(--mocha);letter-spacing:.05em;margin-bottom:1.2rem;
 }
 
-/* Result display */
+/* Result area */
 .result-area{
-  min-height:180px;display:flex;flex-direction:column;
+  min-height:160px;display:flex;flex-direction:column;
   align-items:center;justify-content:center;text-align:center;
-  margin-bottom:2rem;position:relative;
-}
-.result-number{
-  font-family:'Cormorant Garamond',serif;font-size:.75rem;
-  letter-spacing:.3em;color:var(--gold-500);margin-bottom:.8rem;
-  opacity:.8;
-}
-.result-category{
-  display:inline-block;padding:.2rem .8rem;
-  border:1px solid rgba(16,185,129,.3);border-radius:100px;
-  font-size:.6rem;letter-spacing:.15em;color:var(--emerald-400);
-  margin-bottom:1rem;
+  padding:1rem .5rem;position:relative;z-index:1;
 }
 .result-text{
-  font-family:'Noto Serif JP','Cormorant Garamond',serif;
-  font-size:clamp(1.2rem,3.5vw,1.7rem);font-weight:400;
-  line-height:1.8;color:var(--cream);
-  letter-spacing:.08em;
-  transition:opacity .3s;
+  font-family:'Klee One','Noto Sans JP',sans-serif;font-weight:600;
+  font-size:clamp(1.15rem,3.4vw,1.6rem);line-height:1.6;
+  color:var(--espresso);
 }
-.result-text.idle{
-  font-family:'Noto Sans JP',sans-serif;
-  font-size:.9rem;color:var(--emerald-300);opacity:.5;
-  letter-spacing:.15em;font-weight:300;
+.result-text.idle{color:var(--mocha);font-weight:400;font-size:1.05rem}
+.result-text.spinning{opacity:.55;filter:blur(.4px);color:var(--coffee)}
+.result-text.reveal{animation:pop .5s cubic-bezier(.18,.89,.32,1.28)}
+@keyframes pop{0%{opacity:0;transform:scale(.7)}100%{opacity:1;transform:scale(1)}}
+.result-number{
+  font-family:'Pacifico',cursive;font-size:.8rem;
+  color:var(--caramel-d);letter-spacing:.15em;margin-bottom:.5rem;
 }
-
-/* Spinning animation */
-.result-text.spinning{
-  animation:slotSpin .08s linear infinite;
-}
-@keyframes slotSpin{
-  0%{opacity:1;transform:translateY(0)}
-  50%{opacity:.3;transform:translateY(-4px)}
-  100%{opacity:1;transform:translateY(0)}
-}
-.result-text.reveal{
-  animation:revealPop .6s cubic-bezier(.16,1,.3,1) both;
-}
-@keyframes revealPop{
-  0%{opacity:0;transform:scale(.8) translateY(10px)}
-  60%{transform:scale(1.03) translateY(-2px)}
-  100%{opacity:1;transform:scale(1) translateY(0)}
+.result-category{
+  display:inline-block;padding:.22rem .9rem;margin-bottom:.9rem;
+  background:var(--sugar);border-radius:100px;
+  font-size:.68rem;letter-spacing:.08em;color:var(--coffee);
 }
 
 /* Draw button */
 .draw-btn{
-  display:flex;align-items:center;justify-content:center;gap:.6rem;
-  width:100%;max-width:320px;margin:0 auto;
-  padding:1rem 2rem;
-  background:linear-gradient(135deg,var(--emerald-700),var(--emerald-800));
-  border:1px solid rgba(212,168,83,.3);
-  border-radius:16px;color:var(--cream);
-  font-family:'Noto Sans JP',sans-serif;
-  font-size:.95rem;letter-spacing:.2em;font-weight:500;
-  cursor:pointer;position:relative;overflow:hidden;
-  transition:all .4s ease;
-  box-shadow:0 4px 20px rgba(4,120,87,.3);
+  display:block;margin:1.6rem auto 0;
+  padding:.95rem 3rem;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--caramel),var(--caramel-d));
+  color:#fff;border-radius:100px;
+  font-family:'Klee One','Noto Sans JP',sans-serif;font-weight:600;
+  font-size:1.05rem;letter-spacing:.1em;
+  box-shadow:0 8px 20px rgba(185,138,79,.35);
+  transition:all .25s ease;position:relative;z-index:1;
 }
-.draw-btn:hover{
-  background:linear-gradient(135deg,var(--emerald-600),var(--emerald-700));
-  border-color:var(--gold-400);
-  box-shadow:0 6px 30px rgba(4,120,87,.5),0 0 40px rgba(212,168,83,.1);
-  transform:translateY(-1px);
-}
-.draw-btn:active{transform:translateY(1px);box-shadow:0 2px 10px rgba(4,120,87,.3)}
-.draw-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.draw-btn::before{
-  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);
-  transition:left .6s;
-}
-.draw-btn:hover::before{left:100%}
-.draw-btn svg{width:20px;height:20px;flex-shrink:0}
+.draw-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 26px rgba(185,138,79,.45)}
+.draw-btn:active:not(:disabled){transform:translateY(0)}
+.draw-btn:disabled{opacity:.6;cursor:not-allowed}
 
 /* History */
 .history-section{
-  width:100%;max-width:600px;margin-top:2rem;
-  animation:fadeUp .8s ease-out .4s both;
+  width:100%;max-width:620px;margin-top:2.2rem;display:none;
+  animation:fadeUp .5s ease-out;
 }
-.history-header{
+.history-head{
   display:flex;align-items:center;justify-content:space-between;
-  margin-bottom:1rem;padding:0 .5rem;
+  margin-bottom:1rem;padding:0 .3rem;
 }
 .history-title{
-  font-family:'Cormorant Garamond',serif;
-  font-size:.8rem;letter-spacing:.25em;color:var(--gold-500);
+  font-family:'Klee One','Noto Sans JP',sans-serif;font-weight:600;
+  font-size:.95rem;color:var(--coffee);letter-spacing:.05em;
 }
-.history-count{
-  font-size:.65rem;color:var(--emerald-400);opacity:.6;letter-spacing:.1em;
-}
+.history-count{font-size:.72rem;color:var(--mocha)}
 .clear-btn{
-  font-size:.6rem;color:var(--emerald-400);opacity:.5;
-  background:none;border:1px solid rgba(16,185,129,.2);
-  padding:.25rem .8rem;border-radius:100px;cursor:pointer;
-  letter-spacing:.1em;transition:all .3s;
+  padding:.35rem .9rem;border:1px solid rgba(203,161,107,.4);
+  background:var(--cream);color:var(--coffee);border-radius:100px;
+  font-size:.68rem;cursor:pointer;transition:all .2s ease;
   font-family:'Noto Sans JP',sans-serif;
 }
-.clear-btn:hover{opacity:1;border-color:var(--emerald-400)}
-.history-list{
-  display:flex;flex-direction:column;gap:.5rem;
-  max-height:400px;overflow-y:auto;padding-right:.5rem;
-}
-.history-list::-webkit-scrollbar{width:3px}
-.history-list::-webkit-scrollbar-track{background:transparent}
-.history-list::-webkit-scrollbar-thumb{background:var(--emerald-700);border-radius:10px}
+.clear-btn:hover{border-color:var(--caramel-d);background:var(--milk)}
+.history-list{display:flex;flex-direction:column;gap:.5rem;}
 .history-item{
-  display:flex;align-items:center;gap:1rem;
-  padding:.8rem 1.2rem;
-  background:rgba(6,78,59,.2);border:1px solid rgba(212,168,83,.08);
-  border-radius:12px;
-  animation:slideIn .4s ease-out both;
-  transition:border-color .3s;
+  display:flex;align-items:center;gap:.7rem;
+  padding:.7rem .95rem;background:var(--cream);
+  border:1px solid rgba(203,161,107,.22);border-radius:14px;
+  animation:slideIn .35s ease-out both;
+  box-shadow:0 2px 6px rgba(122,92,68,.06);
 }
-.history-item:hover{border-color:rgba(212,168,83,.2)}
-@keyframes slideIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
 .history-num{
-  font-family:'Cormorant Garamond',serif;font-size:.7rem;
-  color:var(--gold-500);opacity:.6;min-width:2.5rem;text-align:center;
-  letter-spacing:.1em;
+  font-family:'Pacifico',cursive;font-size:.7rem;color:var(--caramel-d);
+  flex-shrink:0;min-width:30px;
 }
 .history-cat{
-  font-size:.55rem;color:var(--emerald-500);
-  padding:.1rem .5rem;border:1px solid rgba(16,185,129,.2);
-  border-radius:100px;letter-spacing:.05em;white-space:nowrap;
+  font-size:.6rem;padding:.15rem .55rem;background:var(--sugar);
+  border-radius:100px;color:var(--coffee);flex-shrink:0;white-space:nowrap;
 }
-.history-theme{
-  font-size:.8rem;color:var(--emerald-100);letter-spacing:.05em;
-  flex:1;line-height:1.5;
-}
+.history-theme{font-size:.82rem;color:var(--espresso);line-height:1.4}
+
+/* Confetti */
+.confetti-piece{position:fixed;top:-10px;z-index:50;border-radius:2px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
 
 /* Footer */
 .footer{
-  margin-top:3rem;text-align:center;opacity:.3;
-  font-size:.6rem;letter-spacing:.2em;color:var(--emerald-300);
+  margin-top:2.5rem;text-align:center;font-size:.68rem;
+  color:var(--mocha);letter-spacing:.08em;line-height:1.8;
 }
 
-/* Responsive */
-@media(max-width:640px){
-  .container{padding:1.5rem 1rem 2rem}
-  .lottery-box{padding:2rem 1.2rem;border-radius:18px}
-  .cat-btn{font-size:.6rem;padding:.35rem .7rem}
-  .history-item{padding:.6rem .8rem}
-}
-
-/* Confetti */
-.confetti-piece{
-  position:fixed;width:8px;height:8px;z-index:100;
-  pointer-events:none;border-radius:1px;
-  animation:confettiFall 2.5s ease-in forwards;
-}
-@keyframes confettiFall{
-  0%{opacity:1;transform:translateY(0) rotate(0deg) scale(1)}
-  80%{opacity:1}
-  100%{opacity:0;transform:translateY(100vh) rotate(720deg) scale(.3)}
+@media(max-width:480px){
+  .lottery-box{padding:2rem 1.2rem}
+  .cat-btn{padding:.36rem .8rem;font-size:.68rem}
 }
 </style>
 </head>
 <body>
-<div class="noise"></div>
+<div class="beans"></div>
 <div class="container">
   <header class="header">
+    <span class="cup">☕</span>
+    <h1>雑談トークテーマくじ引き</h1>
+    <div class="subtitle">Cafe Talk Lottery</div>
     <div class="header-ornament">
-      <div class="ornament-line"></div>
-      <div class="ornament-diamond"></div>
-      <div class="ornament-line"></div>
+      <span class="ornament-line"></span>
+      <span class="ornament-dot"></span>
+      <span class="ornament-line"></span>
     </div>
-    <h1>予防医学トークテーマ</h1>
-    <div class="subtitle">Health Talk Lottery</div>
     <div class="topic-count">— 500 TOPICS —</div>
   </header>
 
   <div class="category-bar" id="categoryBar"></div>
 
   <div class="lottery-box">
+    <div class="box-label">～ ボタンを押してテーマを引いてね ～</div>
     <div class="result-area" id="resultArea">
-      <div class="result-text idle">テーマを引いてみましょう</div>
+      <div class="result-text idle">今日は何を話そう？</div>
     </div>
-    <button class="draw-btn" id="drawBtn" onclick="draw()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>
-      テーマを引く
-    </button>
+    <button class="draw-btn" id="drawBtn" onclick="draw()">くじを引く</button>
   </div>
 
-  <section class="history-section" id="historySection" style="display:none">
-    <div class="history-header">
-      <span class="history-title">HISTORY</span>
-      <span class="history-count" id="historyCount"></span>
-      <button class="clear-btn" onclick="clearHistory()">クリア</button>
+  <section class="history-section" id="historySection">
+    <div class="history-head">
+      <span class="history-title">これまでのテーマ</span>
+      <span class="history-count" id="historyCount">0 / 500</span>
+      <button class="clear-btn" onclick="clearHistory()">リセット</button>
     </div>
     <div class="history-list" id="historyList"></div>
   </section>
 
-  <div class="footer">PREVENTIVE MEDICINE NETWORKING</div>
+  <div class="footer">
+    お茶でも飲みながら、ゆるっと話しましょう ☕<br>
+    全500テーマ・カテゴリ別に選べます
+  </div>
 </div>
 
 <script>
 const topics = [
-  // 1. 食事・栄養 (80)
-  {c:"食事・栄養",t:"朝ごはん、何を食べていますか？"},
-  {c:"食事・栄養",t:"最近ハマっている健康食品はありますか？"},
-  {c:"食事・栄養",t:"野菜を毎日どのくらい食べていますか？"},
-  {c:"食事・栄養",t:"発酵食品で好きなものは何ですか？"},
-  {c:"食事・栄養",t:"お味噌汁の具、何が一番好きですか？"},
-  {c:"食事・栄養",t:"タンパク質、何から摂ることが多いですか？"},
-  {c:"食事・栄養",t:"コンビニで買う健康的な食品は？"},
-  {c:"食事・栄養",t:"サプリメント、何か飲んでいますか？"},
-  {c:"食事・栄養",t:"食事の時間、だいたい決まっていますか？"},
-  {c:"食事・栄養",t:"腸活で意識していることはありますか？"},
-  {c:"食事・栄養",t:"糖質制限に挑戦したことはありますか？"},
-  {c:"食事・栄養",t:"1日に水をどのくらい飲みますか？"},
-  {c:"食事・栄養",t:"お酒との上手な付き合い方は？"},
-  {c:"食事・栄養",t:"果物を毎日食べていますか？"},
-  {c:"食事・栄養",t:"ファスティングに興味はありますか？"},
-  {c:"食事・栄養",t:"オーガニック食品にこだわっていますか？"},
-  {c:"食事・栄養",t:"食物繊維を意識して摂っていますか？"},
-  {c:"食事・栄養",t:"外食で健康を意識するポイントは？"},
-  {c:"食事・栄養",t:"冷凍食品で健康的なおすすめは？"},
-  {c:"食事・栄養",t:"お弁当を作る派ですか？買う派ですか？"},
-  {c:"食事・栄養",t:"間食で何をよく食べますか？"},
-  {c:"食事・栄養",t:"ナッツ類は好きですか？"},
-  {c:"食事・栄養",t:"ヨーグルトの食べ方にこだわりはありますか？"},
-  {c:"食事・栄養",t:"グルテンフリーを試したことはありますか？"},
-  {c:"食事・栄養",t:"塩分を控える工夫は何かしていますか？"},
-  {c:"食事・栄養",t:"スムージーやプロテインドリンクは飲みますか？"},
-  {c:"食事・栄養",t:"お魚をどのくらいの頻度で食べますか？"},
-  {c:"食事・栄養",t:"地中海食について知っていますか？"},
-  {c:"食事・栄養",t:"食べる順番を意識していますか？"},
-  {c:"食事・栄養",t:"カフェインとの付き合い方はどうしていますか？"},
-  {c:"食事・栄養",t:"自炊する頻度はどのくらいですか？"},
-  {c:"食事・栄養",t:"子どもの頃の食事習慣と今の違いは？"},
-  {c:"食事・栄養",t:"食品の裏ラベル、チェックしますか？"},
-  {c:"食事・栄養",t:"添加物を気にしていますか？"},
-  {c:"食事・栄養",t:"よく噛んで食べる方ですか？"},
-  {c:"食事・栄養",t:"旬の食材を意識して買いますか？"},
-  {c:"食事・栄養",t:"ビタミンDを意識して摂っていますか？"},
-  {c:"食事・栄養",t:"鉄分不足を感じたことはありますか？"},
-  {c:"食事・栄養",t:"お気に入りの健康レシピはありますか？"},
-  {c:"食事・栄養",t:"食事のバランス、どう考えていますか？"},
-  {c:"食事・栄養",t:"プロテインを飲んだことはありますか？"},
-  {c:"食事・栄養",t:"チートデイは設けていますか？"},
-  {c:"食事・栄養",t:"甘いものを控える工夫はありますか？"},
-  {c:"食事・栄養",t:"お茶の種類でこだわりはありますか？"},
-  {c:"食事・栄養",t:"夜食を食べてしまうことはありますか？"},
-  {c:"食事・栄養",t:"きのこ類は好きですか？"},
-  {c:"食事・栄養",t:"海藻類を意識して食べていますか？"},
-  {c:"食事・栄養",t:"大豆製品はどのくらい食べますか？"},
-  {c:"食事・栄養",t:"コーヒーは1日何杯飲みますか？"},
-  {c:"食事・栄養",t:"白米と玄米、どちらを食べていますか？"},
-  {c:"食事・栄養",t:"スーパーフードで試したことがあるものは？"},
-  {c:"食事・栄養",t:"お菓子の代わりになるヘルシーおやつは？"},
-  {c:"食事・栄養",t:"食事日記をつけたことはありますか？"},
-  {c:"食事・栄養",t:"胃腸に優しい食べ物といえば何ですか？"},
-  {c:"食事・栄養",t:"好き嫌いを克服した食べ物はありますか？"},
-  {c:"食事・栄養",t:"減塩調味料を使っていますか？"},
-  {c:"食事・栄養",t:"油にこだわりはありますか？（オリーブ油・MCTなど）"},
-  {c:"食事・栄養",t:"お酢を健康のために摂っていますか？"},
-  {c:"食事・栄養",t:"カルシウムの摂取を意識していますか？"},
-  {c:"食事・栄養",t:"亜鉛を意識したことはありますか？"},
-  {c:"食事・栄養",t:"冬の温活に良い食べ物は何だと思いますか？"},
-  {c:"食事・栄養",t:"夏バテ対策の食事法はありますか？"},
-  {c:"食事・栄養",t:"アレルギーのある食材はありますか？"},
-  {c:"食事・栄養",t:"食事中にスマホを見ますか？"},
-  {c:"食事・栄養",t:"一汁三菜を意識していますか？"},
-  {c:"食事・栄養",t:"最近試した新しい食材はありますか？"},
-  {c:"食事・栄養",t:"ベジタリアンやヴィーガンに興味はありますか？"},
-  {c:"食事・栄養",t:"朝食を抜くことはありますか？"},
-  {c:"食事・栄養",t:"カロリー計算をしたことはありますか？"},
-  {c:"食事・栄養",t:"宅配の健康弁当を利用したことはありますか？"},
-  {c:"食事・栄養",t:"おすすめの健康系飲食店はありますか？"},
-  {c:"食事・栄養",t:"お鍋料理は健康に良いと思いますか？"},
-  {c:"食事・栄養",t:"薬膳料理に興味はありますか？"},
-  {c:"食事・栄養",t:"食べ過ぎた翌日にすることはありますか？"},
-  {c:"食事・栄養",t:"血糖値スパイクを意識していますか？"},
-  {c:"食事・栄養",t:"五大栄養素をバランスよく摂れていますか？"},
-  {c:"食事・栄養",t:"甘酒は飲みますか？"},
-  {c:"食事・栄養",t:"マグネシウムを意識して摂っていますか？"},
-  {c:"食事・栄養",t:"食欲がないときどうしていますか？"},
-  {c:"食事・栄養",t:"料理のレパートリーを増やす工夫は？"},
+  // 1. 食べ物・グルメ (40)
+  {c:"食べ物・グルメ",t:"朝ごはんは和食派？洋食派？"},
+  {c:"食べ物・グルメ",t:"今まで食べた中で一番おいしかったものは？"},
+  {c:"食べ物・グルメ",t:"コンビニで必ず買ってしまうものは？"},
+  {c:"食べ物・グルメ",t:"好きな麺類は何ですか？"},
+  {c:"食べ物・グルメ",t:"卵料理で一番好きなのは？"},
+  {c:"食べ物・グルメ",t:"お味噌汁の具、何が好き？"},
+  {c:"食べ物・グルメ",t:"カレーの隠し味、何か入れる？"},
+  {c:"食べ物・グルメ",t:"目玉焼きには何をかける派？"},
+  {c:"食べ物・グルメ",t:"最後の晩餐に食べたいものは？"},
+  {c:"食べ物・グルメ",t:"苦手な食べ物はありますか？"},
+  {c:"食べ物・グルメ",t:"お寿司で一番好きなネタは？"},
+  {c:"食べ物・グルメ",t:"甘いものとしょっぱいもの、どっち派？"},
+  {c:"食べ物・グルメ",t:"ご飯のお供、これだけは譲れないものは？"},
+  {c:"食べ物・グルメ",t:"ピザの好きな具は？"},
+  {c:"食べ物・グルメ",t:"一番好きな果物は？"},
+  {c:"食べ物・グルメ",t:"ラーメンはこってり派？あっさり派？"},
+  {c:"食べ物・グルメ",t:"お弁当に入っていると嬉しいおかずは？"},
+  {c:"食べ物・グルメ",t:"行きつけの飲食店はありますか？"},
+  {c:"食べ物・グルメ",t:"食べ放題で元を取る自信はある？"},
+  {c:"食べ物・グルメ",t:"ホットケーキにかけるなら？"},
+  {c:"食べ物・グルメ",t:"餃子はタレ派？酢こしょう派？"},
+  {c:"食べ物・グルメ",t:"鍋の〆は何が好き？"},
+  {c:"食べ物・グルメ",t:"焼肉で最初に頼むものは？"},
+  {c:"食べ物・グルメ",t:"フライドポテトはどの形が好き？"},
+  {c:"食べ物・グルメ",t:"朝のパンには何を塗る？"},
+  {c:"食べ物・グルメ",t:"一人で外食できる方？"},
+  {c:"食べ物・グルメ",t:"給食で好きだったメニューは？"},
+  {c:"食べ物・グルメ",t:"アイスは何味が好き？"},
+  {c:"食べ物・グルメ",t:"お酒は飲む派？飲まない派？"},
+  {c:"食べ物・グルメ",t:"コーヒーと紅茶、どっち派？"},
+  {c:"食べ物・グルメ",t:"たこ焼きの中身、変えるとしたら？"},
+  {c:"食べ物・グルメ",t:"食後のデザートは別腹？"},
+  {c:"食べ物・グルメ",t:"自分で作れる得意料理はある？"},
+  {c:"食べ物・グルメ",t:"冷蔵庫に常にあるものは？"},
+  {c:"食べ物・グルメ",t:"インスタント食品で一番好きなのは？"},
+  {c:"食べ物・グルメ",t:"お祭りの屋台で必ず買うものは？"},
+  {c:"食べ物・グルメ",t:"パクチーは好き？嫌い？"},
+  {c:"食べ物・グルメ",t:"おにぎりの具、一番好きなのは？"},
+  {c:"食べ物・グルメ",t:"辛いものはどれくらいいける？"},
+  {c:"食べ物・グルメ",t:"食べるのが好き？作るのが好き？"},
 
-  // 2. 運動・フィットネス (70)
-  {c:"運動・フィットネス",t:"普段どんな運動をしていますか？"},
-  {c:"運動・フィットネス",t:"1日の歩数はどのくらいですか？"},
-  {c:"運動・フィットネス",t:"ジムに通っていますか？"},
-  {c:"運動・フィットネス",t:"朝の運動と夜の運動、どちらが好きですか？"},
-  {c:"運動・フィットネス",t:"ストレッチを毎日していますか？"},
-  {c:"運動・フィットネス",t:"ヨガをやったことはありますか？"},
-  {c:"運動・フィットネス",t:"ランニングは好きですか？"},
-  {c:"運動・フィットネス",t:"筋トレで好きな種目は何ですか？"},
-  {c:"運動・フィットネス",t:"エレベーターと階段、どちらを使いますか？"},
-  {c:"運動・フィットネス",t:"スポーツの習い事をしたことはありますか？"},
-  {c:"運動・フィットネス",t:"座りっぱなしを避ける工夫はありますか？"},
-  {c:"運動・フィットネス",t:"水泳はどのくらいの頻度でしますか？"},
-  {c:"運動・フィットネス",t:"自転車に乗る機会はありますか？"},
-  {c:"運動・フィットネス",t:"フィットネスアプリを使っていますか？"},
-  {c:"運動・フィットネス",t:"運動を習慣化するコツはありますか？"},
-  {c:"運動・フィットネス",t:"スマートウォッチを活用していますか？"},
-  {c:"運動・フィットネス",t:"肩こり解消のためにしていることは？"},
-  {c:"運動・フィットネス",t:"腰痛予防で気をつけていることは？"},
-  {c:"運動・フィットネス",t:"体幹トレーニングをしていますか？"},
-  {c:"運動・フィットネス",t:"ラジオ体操をしたことはありますか？"},
-  {c:"運動・フィットネス",t:"ウォーキングのコースにこだわりはありますか？"},
-  {c:"運動・フィットネス",t:"運動前のウォーミングアップは何をしますか？"},
-  {c:"運動・フィットネス",t:"一番長く続いた運動習慣は何ですか？"},
-  {c:"運動・フィットネス",t:"ピラティスに興味はありますか？"},
-  {c:"運動・フィットネス",t:"バランスボールを使ったことはありますか？"},
-  {c:"運動・フィットネス",t:"スクワットを毎日していますか？"},
-  {c:"運動・フィットネス",t:"プランクは何秒できますか？"},
-  {c:"運動・フィットネス",t:"ダンスで体を動かしたことはありますか？"},
-  {c:"運動・フィットネス",t:"登山やハイキングは好きですか？"},
-  {c:"運動・フィットネス",t:"運動を始めたきっかけは何ですか？"},
-  {c:"運動・フィットネス",t:"好きなスポーツ選手はいますか？"},
-  {c:"運動・フィットネス",t:"運動後のケアは何をしていますか？"},
-  {c:"運動・フィットネス",t:"柔軟性に自信はありますか？"},
-  {c:"運動・フィットネス",t:"運動不足を感じるのはどんな時ですか？"},
-  {c:"運動・フィットネス",t:"ゴルフはやりますか？"},
-  {c:"運動・フィットネス",t:"テニスやバドミントンは好きですか？"},
-  {c:"運動・フィットネス",t:"自宅でできるおすすめ運動はありますか？"},
-  {c:"運動・フィットネス",t:"お気に入りの運動グッズはありますか？"},
-  {c:"運動・フィットネス",t:"雨の日の運動はどうしていますか？"},
-  {c:"運動・フィットネス",t:"筋肉痛のケアはどうしていますか？"},
-  {c:"運動・フィットネス",t:"姿勢を正す意識はしていますか？"},
-  {c:"運動・フィットネス",t:"スタンディングデスクを使っていますか？"},
-  {c:"運動・フィットネス",t:"運動会で得意だった種目は？"},
-  {c:"運動・フィットネス",t:"マラソン大会に出たことはありますか？"},
-  {c:"運動・フィットネス",t:"YouTubeの運動動画でおすすめは？"},
-  {c:"運動・フィットネス",t:"縄跳びをしたことはありますか？"},
-  {c:"運動・フィットネス",t:"武道に興味はありますか？"},
-  {c:"運動・フィットネス",t:"ボルダリングをやったことはありますか？"},
-  {c:"運動・フィットネス",t:"運動と食事、どちらが大事だと思いますか？"},
-  {c:"運動・フィットネス",t:"友人と一緒にする運動はありますか？"},
-  {c:"運動・フィットネス",t:"有酸素運動と無酸素運動、どちらが好きですか？"},
-  {c:"運動・フィットネス",t:"朝散歩をしたことはありますか？"},
-  {c:"運動・フィットネス",t:"フォームローラーを使っていますか？"},
-  {c:"運動・フィットネス",t:"太ももやふくらはぎのむくみ対策は？"},
-  {c:"運動・フィットネス",t:"股関節の柔軟性を意識していますか？"},
-  {c:"運動・フィットネス",t:"首や肩のストレッチ法を知っていますか？"},
-  {c:"運動・フィットネス",t:"HIITトレーニングを知っていますか？"},
-  {c:"運動・フィットネス",t:"ながら運動でしていることはありますか？"},
-  {c:"運動・フィットネス",t:"通勤中にできる運動はありますか？"},
-  {c:"運動・フィットネス",t:"お子さんと一緒にする運動はありますか？"},
-  {c:"運動・フィットネス",t:"冬場の運動モチベーション維持法は？"},
-  {c:"運動・フィットネス",t:"夏場の運動で気をつけていることは？"},
-  {c:"運動・フィットネス",t:"運動後に食べるものは何ですか？"},
-  {c:"運動・フィットネス",t:"パーソナルトレーナーをつけたことはありますか？"},
-  {c:"運動・フィットネス",t:"反り腰や猫背を意識したことはありますか？"},
-  {c:"運動・フィットネス",t:"運動するとき音楽を聴きますか？"},
-  {c:"運動・フィットネス",t:"運動靴にこだわりはありますか？"},
-  {c:"運動・フィットネス",t:"ウォーキングとジョギング、どちらが好きですか？"},
-  {c:"運動・フィットネス",t:"運動で一番効果を感じたことは？"},
-  {c:"運動・フィットネス",t:"10年後も続けていたい運動は何ですか？"},
+  // 2. 旅行・おでかけ (35)
+  {c:"旅行・おでかけ",t:"次に行きたい旅行先はどこ？"},
+  {c:"旅行・おでかけ",t:"今まで行った中で一番良かった場所は？"},
+  {c:"旅行・おでかけ",t:"旅行は計画派？ノープラン派？"},
+  {c:"旅行・おでかけ",t:"海派？山派？"},
+  {c:"旅行・おでかけ",t:"国内旅行と海外旅行、どっち派？"},
+  {c:"旅行・おでかけ",t:"一人旅はしたことある？"},
+  {c:"旅行・おでかけ",t:"温泉は好き？"},
+  {c:"旅行・おでかけ",t:"旅行先で必ず買うお土産は？"},
+  {c:"旅行・おでかけ",t:"飛行機は窓側？通路側？"},
+  {c:"旅行・おでかけ",t:"旅先での朝はどう過ごす？"},
+  {c:"旅行・おでかけ",t:"もう一度行きたい場所は？"},
+  {c:"旅行・おでかけ",t:"旅行の荷物は多い派？少ない派？"},
+  {c:"旅行・おでかけ",t:"いつか行ってみたい国はどこ？"},
+  {c:"旅行・おでかけ",t:"旅先で必ず食べたいものは？"},
+  {c:"旅行・おでかけ",t:"電車旅とドライブ、どっち派？"},
+  {c:"旅行・おでかけ",t:"思い出に残っている旅のハプニングは？"},
+  {c:"旅行・おでかけ",t:"ホテルと旅館、どっち派？"},
+  {c:"旅行・おでかけ",t:"観光地よりも穴場が好き？"},
+  {c:"旅行・おでかけ",t:"旅先では写真をたくさん撮る派？"},
+  {c:"旅行・おでかけ",t:"一番遠くまで行ったことがある場所は？"},
+  {c:"旅行・おでかけ",t:"旅は行きと帰り、どっちが好き？"},
+  {c:"旅行・おでかけ",t:"旅行に欠かせない持ち物は？"},
+  {c:"旅行・おでかけ",t:"旅は朝早く出発派？ゆっくり派？"},
+  {c:"旅行・おでかけ",t:"旅先で道に迷ったことはある？"},
+  {c:"旅行・おでかけ",t:"忘れられない絶景はある？"},
+  {c:"旅行・おでかけ",t:"日帰りでよく行く場所は？"},
+  {c:"旅行・おでかけ",t:"旅先で地元の人と話す方？"},
+  {c:"旅行・おでかけ",t:"修学旅行はどこに行った？"},
+  {c:"旅行・おでかけ",t:"旅先でやってみたいアクティビティは？"},
+  {c:"旅行・おでかけ",t:"旅のしおりは作る派？"},
+  {c:"旅行・おでかけ",t:"一人でも気楽に楽しめる場所は？"},
+  {c:"旅行・おでかけ",t:"季節ごとに行きたい場所は？"},
+  {c:"旅行・おでかけ",t:"旅先のスーパーやコンビニは覗く？"},
+  {c:"旅行・おでかけ",t:"次の連休はどう過ごす予定？"},
+  {c:"旅行・おでかけ",t:"「ここに住みたい」と思った場所は？"},
 
-  // 3. 睡眠 (55)
-  {c:"睡眠",t:"何時間くらい寝ていますか？"},
-  {c:"睡眠",t:"睡眠の質に満足していますか？"},
-  {c:"睡眠",t:"寝る前のルーティンはありますか？"},
-  {c:"睡眠",t:"枕にこだわりはありますか？"},
-  {c:"睡眠",t:"マットレスを選ぶ基準は何ですか？"},
-  {c:"睡眠",t:"朝スッキリ起きられていますか？"},
-  {c:"睡眠",t:"昼寝をする習慣はありますか？"},
-  {c:"睡眠",t:"寝る前にスマホを見ますか？"},
-  {c:"睡眠",t:"睡眠トラッカーを使っていますか？"},
-  {c:"睡眠",t:"朝型ですか？夜型ですか？"},
-  {c:"睡眠",t:"入眠までにどのくらい時間がかかりますか？"},
-  {c:"睡眠",t:"アロマを使って眠ることはありますか？"},
-  {c:"睡眠",t:"寝室の温度にこだわりはありますか？"},
-  {c:"睡眠",t:"寝る前に読書をしますか？"},
-  {c:"睡眠",t:"夜中に目が覚めることはありますか？"},
-  {c:"睡眠",t:"休日の睡眠時間は平日と違いますか？"},
-  {c:"睡眠",t:"遮光カーテンを使っていますか？"},
-  {c:"睡眠",t:"睡眠の質を上げるために試したことは？"},
-  {c:"睡眠",t:"寝る前のストレッチはしていますか？"},
-  {c:"睡眠",t:"カフェインを何時以降は飲まないようにしていますか？"},
-  {c:"睡眠",t:"寝具の色にこだわりはありますか？"},
-  {c:"睡眠",t:"朝日を浴びることを意識していますか？"},
-  {c:"睡眠",t:"寝る前のリラックス方法は何ですか？"},
-  {c:"睡眠",t:"いびきを指摘されたことはありますか？"},
-  {c:"睡眠",t:"睡眠負債を感じたことはありますか？"},
-  {c:"睡眠",t:"理想の睡眠時間は何時間だと思いますか？"},
-  {c:"睡眠",t:"パジャマにこだわりはありますか？"},
-  {c:"睡眠",t:"寝室の湿度は気にしていますか？"},
-  {c:"睡眠",t:"睡眠に関する本を読んだことはありますか？"},
-  {c:"睡眠",t:"週末の寝だめはしますか？"},
-  {c:"睡眠",t:"アイマスクを使っていますか？"},
-  {c:"睡眠",t:"耳栓を使ったことはありますか？"},
-  {c:"睡眠",t:"二度寝の誘惑にどう対処していますか？"},
-  {c:"睡眠",t:"ベッドでの過ごし方にルールはありますか？"},
-  {c:"睡眠",t:"睡眠と美容の関係を感じたことはありますか？"},
-  {c:"睡眠",t:"旅先で眠れないことはありますか？"},
-  {c:"睡眠",t:"寝る前に温かい飲み物を飲みますか？"},
-  {c:"睡眠",t:"季節によって睡眠の質は変わりますか？"},
-  {c:"睡眠",t:"目覚ましアプリにこだわりはありますか？"},
-  {c:"睡眠",t:"お風呂に入る時間と睡眠の関係を意識していますか？"},
-  {c:"睡眠",t:"眠れない夜にすることは何ですか？"},
-  {c:"睡眠",t:"夢をよく覚えている方ですか？"},
-  {c:"睡眠",t:"白色雑音（ホワイトノイズ）を使ったことはありますか？"},
-  {c:"睡眠",t:"光目覚まし時計を使ったことはありますか？"},
-  {c:"睡眠",t:"寝室にスマホを持ち込まない派ですか？"},
-  {c:"睡眠",t:"金縛りを経験したことはありますか？"},
-  {c:"睡眠",t:"寝返りの回数は気にしたことがありますか？"},
-  {c:"睡眠",t:"寝相は良い方ですか？"},
-  {c:"睡眠",t:"起きてすぐにすることは何ですか？"},
-  {c:"睡眠",t:"メラトニンサプリを試したことはありますか？"},
-  {c:"睡眠",t:"寝る直前の食事が睡眠に影響した経験は？"},
-  {c:"睡眠",t:"シエスタ文化に賛成ですか？"},
-  {c:"睡眠",t:"寝つきが悪い時の対処法はありますか？"},
-  {c:"睡眠",t:"GABA入りの食品を試したことはありますか？"},
-  {c:"睡眠",t:"朝活と睡眠時間のバランスはどうしていますか？"},
+  // 3. 趣味・休日 (35)
+  {c:"趣味・休日",t:"最近ハマっていることは？"},
+  {c:"趣味・休日",t:"休日の過ごし方は？"},
+  {c:"趣味・休日",t:"子どもの頃の趣味は今も続いてる？"},
+  {c:"趣味・休日",t:"インドア派？アウトドア派？"},
+  {c:"趣味・休日",t:"一人で楽しむ趣味はある？"},
+  {c:"趣味・休日",t:"お金をかけている趣味は？"},
+  {c:"趣味・休日",t:"始めてみたい習い事は？"},
+  {c:"趣味・休日",t:"ゲームはする方？"},
+  {c:"趣味・休日",t:"集めているものはある？"},
+  {c:"趣味・休日",t:"手先は器用な方？"},
+  {c:"趣味・休日",t:"スポーツは見る派？やる派？"},
+  {c:"趣味・休日",t:"カラオケは好き？"},
+  {c:"趣味・休日",t:"写真を撮るのは好き？"},
+  {c:"趣味・休日",t:"DIYに挑戦したことはある？"},
+  {c:"趣味・休日",t:"植物を育てている？"},
+  {c:"趣味・休日",t:"パズルやクイズは好き？"},
+  {c:"趣味・休日",t:"釣りに行ったことはある？"},
+  {c:"趣味・休日",t:"キャンプはする？"},
+  {c:"趣味・休日",t:"今続いている趣味は何年くらい？"},
+  {c:"趣味・休日",t:"雨の日のおうちの過ごし方は？"},
+  {c:"趣味・休日",t:"一度やめたけど再開した趣味は？"},
+  {c:"趣味・休日",t:"観戦が好きなスポーツは？"},
+  {c:"趣味・休日",t:"ボードゲームやカードゲームは好き？"},
+  {c:"趣味・休日",t:"ものづくり系の趣味はある？"},
+  {c:"趣味・休日",t:"体を動かすのは好き？"},
+  {c:"趣味・休日",t:"最近買ってよかった趣味のアイテムは？"},
+  {c:"趣味・休日",t:"時間を忘れて没頭できることは？"},
+  {c:"趣味・休日",t:"一緒にやる仲間がいる趣味は？"},
+  {c:"趣味・休日",t:"老後にやってみたい趣味は？"},
+  {c:"趣味・休日",t:"「これだけは詳しい」という分野は？"},
+  {c:"趣味・休日",t:"図書館や本屋にはよく行く？"},
+  {c:"趣味・休日",t:"ドライブは好き？"},
+  {c:"趣味・休日",t:"散歩コースのお気に入りは？"},
+  {c:"趣味・休日",t:"今いちばん欲しいものは？"},
+  {c:"趣味・休日",t:"休日はアクティブ派？まったり派？"},
 
-  // 4. メンタルヘルス (65)
-  {c:"メンタルヘルス",t:"ストレス発散法は何ですか？"},
-  {c:"メンタルヘルス",t:"瞑想をしたことはありますか？"},
-  {c:"メンタルヘルス",t:"マインドフルネスに興味はありますか？"},
-  {c:"メンタルヘルス",t:"深呼吸を意識的にすることはありますか？"},
-  {c:"メンタルヘルス",t:"日記をつける習慣はありますか？"},
-  {c:"メンタルヘルス",t:"感謝の気持ちを意識することはありますか？"},
-  {c:"メンタルヘルス",t:"趣味でリフレッシュできていますか？"},
-  {c:"メンタルヘルス",t:"笑うことが健康に良いと感じますか？"},
-  {c:"メンタルヘルス",t:"イライラしたときの対処法は何ですか？"},
-  {c:"メンタルヘルス",t:"自然の中で過ごす時間はありますか？"},
-  {c:"メンタルヘルス",t:"デジタルデトックスをしたことはありますか？"},
-  {c:"メンタルヘルス",t:"朝のルーティンで心がけていることは？"},
-  {c:"メンタルヘルス",t:"心が落ち着く場所はどこですか？"},
-  {c:"メンタルヘルス",t:"ストレスを感じやすい場面はありますか？"},
-  {c:"メンタルヘルス",t:"SNSの使い方で気をつけていることは？"},
-  {c:"メンタルヘルス",t:"読書がメンタルに良いと感じたことは？"},
-  {c:"メンタルヘルス",t:"好きな音楽でリラックスしていますか？"},
-  {c:"メンタルヘルス",t:"ペットと過ごす時間は癒しになりますか？"},
-  {c:"メンタルヘルス",t:"温泉やサウナでリラックスしますか？"},
-  {c:"メンタルヘルス",t:"ポジティブ思考を意識していますか？"},
-  {c:"メンタルヘルス",t:"アンガーマネジメントを知っていますか？"},
-  {c:"メンタルヘルス",t:"推し活はメンタルに良いと思いますか？"},
-  {c:"メンタルヘルス",t:"涙活（泣くこと）はスッキリしますか？"},
-  {c:"メンタルヘルス",t:"一人の時間を大切にしていますか？"},
-  {c:"メンタルヘルス",t:"仕事とプライベートの切り替え方は？"},
-  {c:"メンタルヘルス",t:"園芸やガーデニングに興味はありますか？"},
-  {c:"メンタルヘルス",t:"アートや絵を描くことはありますか？"},
-  {c:"メンタルヘルス",t:"料理がストレス解消になることはありますか？"},
-  {c:"メンタルヘルス",t:"映画や映像作品で元気をもらったことは？"},
-  {c:"メンタルヘルス",t:"友人と話すことで癒されることはありますか？"},
-  {c:"メンタルヘルス",t:"セルフコンパッションを実践していますか？"},
-  {c:"メンタルヘルス",t:"完璧主義を手放す方法はありますか？"},
-  {c:"メンタルヘルス",t:"心を整えるためにしていることは？"},
-  {c:"メンタルヘルス",t:"「断る力」を大切にしていますか？"},
-  {c:"メンタルヘルス",t:"人との距離感で気をつけていることは？"},
-  {c:"メンタルヘルス",t:"良い習慣を作るコツはありますか？"},
-  {c:"メンタルヘルス",t:"悩みがあるとき誰に相談しますか？"},
-  {c:"メンタルヘルス",t:"朝のモチベーションを上げる方法は？"},
-  {c:"メンタルヘルス",t:"寝る前に考え事をしてしまうことは？"},
-  {c:"メンタルヘルス",t:"お気に入りのリラクゼーション法は？"},
-  {c:"メンタルヘルス",t:"呼吸法を学んだことはありますか？"},
-  {c:"メンタルヘルス",t:"五感を使ったリフレッシュ方法は？"},
-  {c:"メンタルヘルス",t:"ストレスと食欲の関係を感じたことは？"},
-  {c:"メンタルヘルス",t:"メンタルヘルスの本でおすすめはありますか？"},
-  {c:"メンタルヘルス",t:"カウンセリングに興味はありますか？"},
-  {c:"メンタルヘルス",t:"朝の散歩がメンタルに良いと感じたことは？"},
-  {c:"メンタルヘルス",t:"笑える動画やコンテンツは見ますか？"},
-  {c:"メンタルヘルス",t:"自分へのご褒美は何ですか？"},
-  {c:"メンタルヘルス",t:"週末の過ごし方で充電できていますか？"},
-  {c:"メンタルヘルス",t:"マイナス思考をリセットする方法は？"},
-  {c:"メンタルヘルス",t:"幸福度を上げるために意識していることは？"},
-  {c:"メンタルヘルス",t:"焚き火やキャンプでリラックスした経験は？"},
-  {c:"メンタルヘルス",t:"好きな香りはありますか？"},
-  {c:"メンタルヘルス",t:"言葉の力を感じたことはありますか？"},
-  {c:"メンタルヘルス",t:"家族との関係が健康に影響すると感じますか？"},
-  {c:"メンタルヘルス",t:"心のバランスを崩しやすい季節はありますか？"},
-  {c:"メンタルヘルス",t:"整理整頓がメンタルに良いと感じたことは？"},
-  {c:"メンタルヘルス",t:"座禅に興味はありますか？"},
-  {c:"メンタルヘルス",t:"ぼーっとする時間を大切にしていますか？"},
-  {c:"メンタルヘルス",t:"感動する体験が健康に良いと思いますか？"},
-  {c:"メンタルヘルス",t:"怒りをコントロールする方法はありますか？"},
-  {c:"メンタルヘルス",t:"コミュニティへの所属感は大切ですか？"},
-  {c:"メンタルヘルス",t:"「今ここ」に集中する方法はありますか？"},
-  {c:"メンタルヘルス",t:"生きがいや目的を持つことは健康に影響しますか？"},
-  {c:"メンタルヘルス",t:"写経や塗り絵などの集中作業で癒されたことは？"},
+  // 4. 音楽・映画・本 (35)
+  {c:"音楽・映画・本",t:"最近観た映画は？"},
+  {c:"音楽・映画・本",t:"何度も観てしまう映画は？"},
+  {c:"音楽・映画・本",t:"好きな音楽のジャンルは？"},
+  {c:"音楽・映画・本",t:"カラオケの十八番は？"},
+  {c:"音楽・映画・本",t:"最近読んだ本は？"},
+  {c:"音楽・映画・本",t:"子どもの頃に好きだった漫画は？"},
+  {c:"音楽・映画・本",t:"泣ける映画はある？"},
+  {c:"音楽・映画・本",t:"移動中は何を聴く？"},
+  {c:"音楽・映画・本",t:"好きな俳優や女優は？"},
+  {c:"音楽・映画・本",t:"ドラマは録画してまで観る？"},
+  {c:"音楽・映画・本",t:"元気が出る曲は？"},
+  {c:"音楽・映画・本",t:"映画館派？おうち派？"},
+  {c:"音楽・映画・本",t:"好きなアーティストは？"},
+  {c:"音楽・映画・本",t:"今までで一番笑った映画は？"},
+  {c:"音楽・映画・本",t:"影響を受けた本は？"},
+  {c:"音楽・映画・本",t:"アニメは観る？"},
+  {c:"音楽・映画・本",t:"季節ごとに聴きたくなる曲は？"},
+  {c:"音楽・映画・本",t:"最近気になっている話題の作品は？"},
+  {c:"音楽・映画・本",t:"ドキュメンタリーは観る？"},
+  {c:"音楽・映画・本",t:"ライブやコンサートに行ったことは？"},
+  {c:"音楽・映画・本",t:"朝に聴きたい音楽は？"},
+  {c:"音楽・映画・本",t:"シリーズものでハマった作品は？"},
+  {c:"音楽・映画・本",t:"楽器は弾ける？"},
+  {c:"音楽・映画・本",t:"続きが気になる本やドラマは？"},
+  {c:"音楽・映画・本",t:"思い出の曲はある？"},
+  {c:"音楽・映画・本",t:"好きなお笑い芸人は？"},
+  {c:"音楽・映画・本",t:"予告だけで満足することある？"},
+  {c:"音楽・映画・本",t:"もう一度読みたい本は？"},
+  {c:"音楽・映画・本",t:"学生時代によく聴いた曲は？"},
+  {c:"音楽・映画・本",t:"ポッドキャストやラジオは聴く？"},
+  {c:"音楽・映画・本",t:"これは観てほしいおすすめ作品は？"},
+  {c:"音楽・映画・本",t:"雨の日に観たくなる映画は？"},
+  {c:"音楽・映画・本",t:"漫画は紙派？電子派？"},
+  {c:"音楽・映画・本",t:"主題歌が好きな作品は？"},
+  {c:"音楽・映画・本",t:"今ハマっている推しはいる？"},
 
-  // 5. 美容・アンチエイジング (45)
-  {c:"美容・アンチエイジング",t:"スキンケアのルーティンはありますか？"},
-  {c:"美容・アンチエイジング",t:"日焼け止めを毎日塗っていますか？"},
-  {c:"美容・アンチエイジング",t:"肌の調子が良いと感じるのはどんな時ですか？"},
-  {c:"美容・アンチエイジング",t:"美容のために飲んでいるものはありますか？"},
-  {c:"美容・アンチエイジング",t:"白髪の予防策はありますか？"},
-  {c:"美容・アンチエイジング",t:"見た目年齢を意識していますか？"},
-  {c:"美容・アンチエイジング",t:"コラーゲンを意識して摂っていますか？"},
-  {c:"美容・アンチエイジング",t:"老化を感じた瞬間はありますか？"},
-  {c:"美容・アンチエイジング",t:"目の下のクマ対策はしていますか？"},
-  {c:"美容・アンチエイジング",t:"髪のケアで気をつけていることは？"},
-  {c:"美容・アンチエイジング",t:"爪のケアはしていますか？"},
-  {c:"美容・アンチエイジング",t:"口元のケアで意識していることは？"},
-  {c:"美容・アンチエイジング",t:"美容と食事の関係で気づいたことは？"},
-  {c:"美容・アンチエイジング",t:"顔のマッサージをしていますか？"},
-  {c:"美容・アンチエイジング",t:"美容家電を使っていますか？"},
-  {c:"美容・アンチエイジング",t:"体型維持で意識していることは？"},
-  {c:"美容・アンチエイジング",t:"むくみ対策はどうしていますか？"},
-  {c:"美容・アンチエイジング",t:"乾燥対策で効果があったことは？"},
-  {c:"美容・アンチエイジング",t:"シワ予防で気をつけていることは？"},
-  {c:"美容・アンチエイジング",t:"アンチエイジングに効く食べ物は何だと思いますか？"},
-  {c:"美容・アンチエイジング",t:"美容のための入浴法はありますか？"},
-  {c:"美容・アンチエイジング",t:"笑顔が美容に良いと思いますか？"},
-  {c:"美容・アンチエイジング",t:"肌荒れしやすい季節はありますか？"},
-  {c:"美容・アンチエイジング",t:"内側からの美容で意識していることは？"},
-  {c:"美容・アンチエイジング",t:"姿勢が美容に影響すると感じますか？"},
-  {c:"美容・アンチエイジング",t:"美容と睡眠の関係を実感していますか？"},
-  {c:"美容・アンチエイジング",t:"年齢を重ねて良くなったと思うことは？"},
-  {c:"美容・アンチエイジング",t:"抗酸化作用のある食品を意識していますか？"},
-  {c:"美容・アンチエイジング",t:"ハンドクリームを常備していますか？"},
-  {c:"美容・アンチエイジング",t:"美容院に行く頻度はどのくらいですか？"},
-  {c:"美容・アンチエイジング",t:"リップケアはしていますか？"},
-  {c:"美容・アンチエイジング",t:"歯のホワイトニングに興味はありますか？"},
-  {c:"美容・アンチエイジング",t:"フェイスパックを使っていますか？"},
-  {c:"美容・アンチエイジング",t:"紫外線対策で日傘は使っていますか？"},
-  {c:"美容・アンチエイジング",t:"ボディケアのルーティンはありますか？"},
-  {c:"美容・アンチエイジング",t:"まつ毛や眉毛のケアはしていますか？"},
-  {c:"美容・アンチエイジング",t:"頭皮ケアは意識していますか？"},
-  {c:"美容・アンチエイジング",t:"足のケアはどうしていますか？"},
-  {c:"美容・アンチエイジング",t:"デコルテのケアはしていますか？"},
-  {c:"美容・アンチエイジング",t:"ストレスが肌に影響すると感じたことは？"},
-  {c:"美容・アンチエイジング",t:"美容のためのサプリは何を飲んでいますか？"},
-  {c:"美容・アンチエイジング",t:"化粧水と乳液、こだわりはありますか？"},
-  {c:"美容・アンチエイジング",t:"男性の美容意識についてどう思いますか？"},
-  {c:"美容・アンチエイジング",t:"セラミドやヒアルロン酸を意識していますか？"},
-  {c:"美容・アンチエイジング",t:"5年後の自分の見た目の目標はありますか？"},
+  // 5. 季節・天気 (25)
+  {c:"季節・天気",t:"一番好きな季節は？"},
+  {c:"季節・天気",t:"春といえば何を思い浮かべる？"},
+  {c:"季節・天気",t:"夏の楽しみは？"},
+  {c:"季節・天気",t:"秋に食べたくなるものは？"},
+  {c:"季節・天気",t:"冬の過ごし方は？"},
+  {c:"季節・天気",t:"雨の日は好き？"},
+  {c:"季節・天気",t:"桜は見に行く派？"},
+  {c:"季節・天気",t:"暑いのと寒いの、どっちが苦手？"},
+  {c:"季節・天気",t:"季節の変わり目に気をつけていることは？"},
+  {c:"季節・天気",t:"衣替えはこまめにする？"},
+  {c:"季節・天気",t:"梅雨の楽しみ方は？"},
+  {c:"季節・天気",t:"夏祭りや花火大会には行く？"},
+  {c:"季節・天気",t:"紅葉狩りはする？"},
+  {c:"季節・天気",t:"雪は好き？"},
+  {c:"季節・天気",t:"季節ごとの好きな香りは？"},
+  {c:"季節・天気",t:"朝晩冷えるとき何を着る？"},
+  {c:"季節・天気",t:"天気予報は毎日チェックする？"},
+  {c:"季節・天気",t:"よく晴れた日にしたいことは？"},
+  {c:"季節・天気",t:"台風の日はどう過ごす？"},
+  {c:"季節・天気",t:"季節の花で好きなものは？"},
+  {c:"季節・天気",t:"暖房と冷房、どっちに頼りがち？"},
+  {c:"季節・天気",t:"季節限定の食べ物で好きなものは？"},
+  {c:"季節・天気",t:"お正月はどう過ごす？"},
+  {c:"季節・天気",t:"年末の大掃除はする派？"},
+  {c:"季節・天気",t:"今の季節、何が楽しみ？"},
 
-  // 6. 健康診断・医療 (45)
-  {c:"健康診断・医療",t:"健康診断は毎年受けていますか？"},
-  {c:"健康診断・医療",t:"人間ドックを受けたことはありますか？"},
-  {c:"健康診断・医療",t:"歯科検診は定期的に行っていますか？"},
-  {c:"健康診断・医療",t:"血圧を測る習慣はありますか？"},
-  {c:"健康診断・医療",t:"健診結果で気になった項目はありますか？"},
-  {c:"健康診断・医療",t:"かかりつけ医はいますか？"},
-  {c:"健康診断・医療",t:"眼科検診はどのくらいの頻度で行きますか？"},
-  {c:"健康診断・医療",t:"予防接種を積極的に受けていますか？"},
-  {c:"健康診断・医療",t:"体重を定期的に測っていますか？"},
-  {c:"健康診断・医療",t:"体温を毎日測る習慣はありますか？"},
-  {c:"健康診断・医療",t:"コレステロール値を気にしたことはありますか？"},
-  {c:"健康診断・医療",t:"血糖値の検査結果はどうでしたか？"},
-  {c:"健康診断・医療",t:"がん検診を受けていますか？"},
-  {c:"健康診断・医療",t:"骨密度を測ったことはありますか？"},
-  {c:"健康診断・医療",t:"遺伝子検査に興味はありますか？"},
-  {c:"健康診断・医療",t:"漢方薬を試したことはありますか？"},
-  {c:"健康診断・医療",t:"セカンドオピニオンを取ったことはありますか？"},
-  {c:"健康診断・医療",t:"オンライン診療を利用したことはありますか？"},
-  {c:"健康診断・医療",t:"お薬手帳は持ち歩いていますか？"},
-  {c:"健康診断・医療",t:"肝機能の数値は気にしていますか？"},
-  {c:"健康診断・医療",t:"腎臓の健康を意識していますか？"},
-  {c:"健康診断・医療",t:"視力は良い方ですか？"},
-  {c:"健康診断・医療",t:"聴力検査を受けたことはありますか？"},
-  {c:"健康診断・医療",t:"尿酸値を気にしたことはありますか？"},
-  {c:"健康診断・医療",t:"アレルギー検査を受けたことはありますか？"},
-  {c:"健康診断・医療",t:"胃カメラを受けたことはありますか？"},
-  {c:"健康診断・医療",t:"大腸内視鏡検査を受けたことはありますか？"},
-  {c:"健康診断・医療",t:"薬に頼りすぎだと感じたことはありますか？"},
-  {c:"健康診断・医療",t:"病院選びのポイントは何ですか？"},
-  {c:"健康診断・医療",t:"家族の病歴を把握していますか？"},
-  {c:"健康診断・医療",t:"健康保険の制度で知らなかったことは？"},
-  {c:"健康診断・医療",t:"整体やカイロプラクティックに通っていますか？"},
-  {c:"健康診断・医療",t:"鍼灸を受けたことはありますか？"},
-  {c:"健康診断・医療",t:"体組成計を持っていますか？"},
-  {c:"健康診断・医療",t:"健診結果をアプリで管理していますか？"},
-  {c:"健康診断・医療",t:"脳ドックに興味はありますか？"},
-  {c:"健康診断・医療",t:"ヘルスリテラシーを高めるために何をしていますか？"},
-  {c:"健康診断・医療",t:"口腔ケアの大切さを感じた経験は？"},
-  {c:"健康診断・医療",t:"ピロリ菌の検査を受けたことはありますか？"},
-  {c:"健康診断・医療",t:"フッ素塗布をしたことはありますか？"},
-  {c:"健康診断・医療",t:"AEDの使い方を知っていますか？"},
-  {c:"健康診断・医療",t:"救急箱を家に常備していますか？"},
-  {c:"健康診断・医療",t:"認知症予防について考えたことはありますか？"},
-  {c:"健康診断・医療",t:"熱中症対策で気をつけていることは？"},
-  {c:"健康診断・医療",t:"花粉症の対策はどうしていますか？"},
+  // 6. 子どもの頃・思い出 (30)
+  {c:"子どもの頃・思い出",t:"子どもの頃の夢は何だった？"},
+  {c:"子どもの頃・思い出",t:"小学生の頃の遊びは？"},
+  {c:"子どもの頃・思い出",t:"子どもの頃のあだ名は？"},
+  {c:"子どもの頃・思い出",t:"学校で得意だった教科は？"},
+  {c:"子どもの頃・思い出",t:"夏休みの思い出は？"},
+  {c:"子どもの頃・思い出",t:"子どもの頃に憧れていた人は？"},
+  {c:"子どもの頃・思い出",t:"初めて買ったCDやゲームは？"},
+  {c:"子どもの頃・思い出",t:"子どもの頃に怖かったものは？"},
+  {c:"子どもの頃・思い出",t:"よく遊んだ友達とは今も連絡を取る？"},
+  {c:"子どもの頃・思い出",t:"子どもの頃に住んでいた町はどんなところ？"},
+  {c:"子どもの頃・思い出",t:"運動会で覚えていることは？"},
+  {c:"子どもの頃・思い出",t:"子どもの頃の口ぐせは？"},
+  {c:"子どもの頃・思い出",t:"宝物にしていたものは？"},
+  {c:"子どもの頃・思い出",t:"初めての習い事は何だった？"},
+  {c:"子どもの頃・思い出",t:"子どもの頃に流行っていた遊びは？"},
+  {c:"子どもの頃・思い出",t:"大人になって気づいた親のありがたみは？"},
+  {c:"子どもの頃・思い出",t:"子どもの頃に戻れるなら何をしたい？"},
+  {c:"子どもの頃・思い出",t:"学生時代の部活は？"},
+  {c:"子どもの頃・思い出",t:"初恋はいつ頃？"},
+  {c:"子どもの頃・思い出",t:"子どもの頃のお小遣いは何に使った？"},
+  {c:"子どもの頃・思い出",t:"思い出の駄菓子は？"},
+  {c:"子どもの頃・思い出",t:"家族旅行の思い出は？"},
+  {c:"子どもの頃・思い出",t:"卒業式で泣いた？"},
+  {c:"子どもの頃・思い出",t:"子どもの頃の夢は叶った？"},
+  {c:"子どもの頃・思い出",t:"よく見ていたテレビ番組は？"},
+  {c:"子どもの頃・思い出",t:"子どもの頃の冒険はある？"},
+  {c:"子どもの頃・思い出",t:"初めて一人でできたことは？"},
+  {c:"子どもの頃・思い出",t:"あの頃に戻りたいと思う瞬間は？"},
+  {c:"子どもの頃・思い出",t:"懐かしいと感じるものは？"},
+  {c:"子どもの頃・思い出",t:"子どもの頃に集めていたものは？"},
 
-  // 7. 生活習慣 (55)
-  {c:"生活習慣",t:"毎日同じ時間に起きていますか？"},
-  {c:"生活習慣",t:"お風呂はシャワー派？湯船派？"},
-  {c:"生活習慣",t:"サウナに行ったことはありますか？"},
-  {c:"生活習慣",t:"手洗い・うがいを徹底していますか？"},
-  {c:"生活習慣",t:"喫煙の習慣はありますか？"},
-  {c:"生活習慣",t:"飲酒の頻度はどのくらいですか？"},
-  {c:"生活習慣",t:"通勤時間は健康にどう影響していますか？"},
-  {c:"生活習慣",t:"在宅勤務で健康面で変わったことは？"},
-  {c:"生活習慣",t:"デスクワークで体に不調はありますか？"},
-  {c:"生活習慣",t:"観葉植物を育てていますか？"},
-  {c:"生活習慣",t:"朝一番にすることは何ですか？"},
-  {c:"生活習慣",t:"夜のルーティンはありますか？"},
-  {c:"生活習慣",t:"休日の過ごし方で一番多いのは？"},
-  {c:"生活習慣",t:"長時間のPC作業で目のケアはしていますか？"},
-  {c:"生活習慣",t:"ブルーライトカットメガネを使っていますか？"},
-  {c:"生活習慣",t:"加湿器を使っていますか？"},
-  {c:"生活習慣",t:"空気清浄機を使っていますか？"},
-  {c:"生活習慣",t:"換気を意識していますか？"},
-  {c:"生活習慣",t:"掃除の頻度はどのくらいですか？"},
-  {c:"生活習慣",t:"断捨離をしたことはありますか？"},
-  {c:"生活習慣",t:"通勤で歩く時間はどのくらいですか？"},
-  {c:"生活習慣",t:"健康のためにやめたことはありますか？"},
-  {c:"生活習慣",t:"健康のために始めたことはありますか？"},
-  {c:"生活習慣",t:"冷え性の対策はしていますか？"},
-  {c:"生活習慣",t:"湯たんぽや電気毛布を使っていますか？"},
-  {c:"生活習慣",t:"マスク生活で肌荒れしましたか？"},
-  {c:"生活習慣",t:"日光浴をする時間はありますか？"},
-  {c:"生活習慣",t:"裸足で歩くことはありますか？"},
-  {c:"生活習慣",t:"半身浴を実践していますか？"},
-  {c:"生活習慣",t:"入浴剤にこだわりはありますか？"},
-  {c:"生活習慣",t:"声を出して歌うことはありますか？"},
-  {c:"生活習慣",t:"朝のシャワーと夜のお風呂、どちらが好きですか？"},
-  {c:"生活習慣",t:"靴にこだわりはありますか？（健康面で）"},
-  {c:"生活習慣",t:"座り方に気をつけていますか？"},
-  {c:"生活習慣",t:"お家の照明にこだわりはありますか？"},
-  {c:"生活習慣",t:"早起きのコツはありますか？"},
-  {c:"生活習慣",t:"夜更かしをしてしまうことはありますか？"},
-  {c:"生活習慣",t:"健康的なご褒美は何ですか？"},
-  {c:"生活習慣",t:"体を冷やさない工夫はありますか？"},
-  {c:"生活習慣",t:"季節の変わり目に体調を崩しやすいですか？"},
-  {c:"生活習慣",t:"ルーティンを作るのは得意ですか？"},
-  {c:"生活習慣",t:"三日坊主を克服した経験はありますか？"},
-  {c:"生活習慣",t:"健康グッズで長く使っているものは？"},
-  {c:"生活習慣",t:"お昼休みの過ごし方はどうしていますか？"},
-  {c:"生活習慣",t:"エアコンの設定温度にこだわりはありますか？"},
-  {c:"生活習慣",t:"室内の湿度管理はしていますか？"},
-  {c:"生活習慣",t:"携帯の画面を見る時間は1日何時間ですか？"},
-  {c:"生活習慣",t:"食器洗いを手洗いと食洗機、どちらでしていますか？"},
-  {c:"生活習慣",t:"お掃除ロボットは健康に良いと思いますか？"},
-  {c:"生活習慣",t:"生活リズムが崩れるきっかけは何ですか？"},
-  {c:"生活習慣",t:"毎日のルーティンで一番大切にしていることは？"},
-  {c:"生活習慣",t:"タイマーを使って休憩を取っていますか？"},
-  {c:"生活習慣",t:"電車では座る派？立つ派？"},
-  {c:"生活習慣",t:"お気に入りの健康家電は何ですか？"},
-  {c:"生活習慣",t:"寝室とリビング、どちらを重視しますか？"},
+  // 7. 仕事・学び (30)
+  {c:"仕事・学び",t:"今の仕事を選んだきっかけは？"},
+  {c:"仕事・学び",t:"仕事でやりがいを感じる瞬間は？"},
+  {c:"仕事・学び",t:"学生時代に戻れたら何を学びたい？"},
+  {c:"仕事・学び",t:"これから身につけたいスキルは？"},
+  {c:"仕事・学び",t:"仕事の息抜きの方法は？"},
+  {c:"仕事・学び",t:"締め切りは早めに終わらせる派？"},
+  {c:"仕事・学び",t:"今、勉強していることはある？"},
+  {c:"仕事・学び",t:"憧れの職業はある？"},
+  {c:"仕事・学び",t:"仕事終わりの楽しみは？"},
+  {c:"仕事・学び",t:"資格を取ったことはある？"},
+  {c:"仕事・学び",t:"在宅と出社、どっちが好き？"},
+  {c:"仕事・学び",t:"デスクの上にこだわりはある？"},
+  {c:"仕事・学び",t:"仕事で一番成長したと感じた経験は？"},
+  {c:"仕事・学び",t:"もし転職するなら何をしたい？"},
+  {c:"仕事・学び",t:"集中するためにしていることは？"},
+  {c:"仕事・学び",t:"メモは取る派？"},
+  {c:"仕事・学び",t:"学生時代に頑張ったことは？"},
+  {c:"仕事・学び",t:"苦手だった科目は？"},
+  {c:"仕事・学び",t:"仕事の人間関係で大事にしていることは？"},
+  {c:"仕事・学び",t:"休憩時間はどう過ごす？"},
+  {c:"仕事・学び",t:"子どもの頃なりたかった職業は？"},
+  {c:"仕事・学び",t:"通勤・通学時間はどのくらい？"},
+  {c:"仕事・学び",t:"学び直したいことは？"},
+  {c:"仕事・学び",t:"後輩や部下にアドバイスするなら？"},
+  {c:"仕事・学び",t:"仕事の道具でこだわっているものは？"},
+  {c:"仕事・学び",t:"理想の働き方は？"},
+  {c:"仕事・学び",t:"これまでで一番大変だった仕事は？"},
+  {c:"仕事・学び",t:"定年後にやってみたいことは？"},
+  {c:"仕事・学び",t:"仕事で一番うれしかった言葉は？"},
+  {c:"仕事・学び",t:"頭が冴えるのは何時頃？"},
 
-  // 8. 健康の雑学・トリビア (40)
-  {c:"健康トリビア",t:"人間の骨は全部で何本あるか知っていますか？"},
-  {c:"健康トリビア",t:"笑うと免疫力が上がるって本当だと思いますか？"},
-  {c:"健康トリビア",t:"世界で一番長寿の国はどこだと思いますか？"},
-  {c:"健康トリビア",t:"チョコレートが健康に良いって聞いたことはありますか？"},
-  {c:"健康トリビア",t:"利き手と脳の関係を知っていますか？"},
-  {c:"健康トリビア",t:"人間は一生で何回まばたきするか知っていますか？"},
-  {c:"健康トリビア",t:"緑茶の健康効果で知っていることは？"},
-  {c:"健康トリビア",t:"腸は第二の脳と言われていますが、なぜだと思いますか？"},
-  {c:"健康トリビア",t:"あくびがうつる理由を知っていますか？"},
-  {c:"健康トリビア",t:"人間は1日にどのくらいの唾液を出すか知っていますか？"},
-  {c:"健康トリビア",t:"百寿者（100歳以上）の共通点は何だと思いますか？"},
-  {c:"健康トリビア",t:"涙にはストレス物質が含まれるって知っていますか？"},
-  {c:"健康トリビア",t:"味覚は年齢で変化すると感じたことはありますか？"},
-  {c:"健康トリビア",t:"お風呂の適温は何度だと思いますか？"},
-  {c:"健康トリビア",t:"血液型と性格の関係を信じますか？"},
-  {c:"健康トリビア",t:"人間の体の約60%は水分って実感ありますか？"},
-  {c:"健康トリビア",t:"赤ちゃんの骨の数は大人より多いって知っていますか？"},
-  {c:"健康トリビア",t:"心臓は1日に何回くらい拍動するか知っていますか？"},
-  {c:"健康トリビア",t:"蜂蜜の健康効果で知っていることは？"},
-  {c:"健康トリビア",t:"地中海地域の人が健康な理由は何だと思いますか？"},
-  {c:"健康トリビア",t:"人間の脳の重さはどのくらいだと思いますか？"},
-  {c:"健康トリビア",t:"爪が伸びるスピードは季節で変わるって知っていますか？"},
-  {c:"健康トリビア",t:"コーヒーの健康効果で信じていることは？"},
-  {c:"健康トリビア",t:"人間は何日くらい眠らずにいられると思いますか？"},
-  {c:"健康トリビア",t:"唐辛子が代謝に良い理由を知っていますか？"},
-  {c:"健康トリビア",t:"猫を飼っている人は血圧が低いって聞いたことは？"},
-  {c:"健康トリビア",t:"ブルーゾーンという言葉を知っていますか？"},
-  {c:"健康トリビア",t:"森林浴の科学的効果を知っていますか？"},
-  {c:"健康トリビア",t:"人間の肌は約28日で生まれ変わるって本当？"},
-  {c:"健康トリビア",t:"胃酸は金属を溶かせるほど強いって知っていますか？"},
-  {c:"健康トリビア",t:"くしゃみの速度はどのくらいだと思いますか？"},
-  {c:"健康トリビア",t:"ストレスで白髪が増えるって本当だと思いますか？"},
-  {c:"健康トリビア",t:"右脳と左脳の役割の違いを知っていますか？"},
-  {c:"健康トリビア",t:"人間の血管をすべてつなぐと何キロになるか知っていますか？"},
-  {c:"健康トリビア",t:"唾液には殺菌効果があるって知っていますか？"},
-  {c:"健康トリビア",t:"音楽が自律神経に与える影響を知っていますか？"},
-  {c:"健康トリビア",t:"キスは免疫力を上げるって聞いたことはありますか？"},
-  {c:"健康トリビア",t:"太陽光とビタミンDの関係を知っていますか？"},
-  {c:"健康トリビア",t:"しゃっくりを止める方法で効いたことがあるものは？"},
-  {c:"健康トリビア",t:"笑いヨガというものを知っていますか？"},
+  // 8. 家族・友達 (30)
+  {c:"家族・友達",t:"家族で出かけるならどこ？"},
+  {c:"家族・友達",t:"友達とはどう知り合った？"},
+  {c:"家族・友達",t:"家族の中で性格が似ているのは誰？"},
+  {c:"家族・友達",t:"久しぶりに会いたい人は？"},
+  {c:"家族・友達",t:"友達と何をして過ごすことが多い？"},
+  {c:"家族・友達",t:"家族の好きなところは？"},
+  {c:"家族・友達",t:"親友と呼べる人はいる？"},
+  {c:"家族・友達",t:"兄弟姉妹はいる？"},
+  {c:"家族・友達",t:"友達は多い方？少ない方？"},
+  {c:"家族・友達",t:"家族で恒例の行事はある？"},
+  {c:"家族・友達",t:"人に言われて嬉しかった言葉は？"},
+  {c:"家族・友達",t:"友達の好きなところは？"},
+  {c:"家族・友達",t:"家族に感謝していることは？"},
+  {c:"家族・友達",t:"初対面の人と話すのは得意？"},
+  {c:"家族・友達",t:"困ったときに頼る人は？"},
+  {c:"家族・友達",t:"友達と旅行に行くなら？"},
+  {c:"家族・友達",t:"家族との思い出の場所は？"},
+  {c:"家族・友達",t:"喧嘩した後どう仲直りする？"},
+  {c:"家族・友達",t:"人付き合いで大事にしていることは？"},
+  {c:"家族・友達",t:"尊敬する人は？"},
+  {c:"家族・友達",t:"友達からよく言われる自分の印象は？"},
+  {c:"家族・友達",t:"久しぶりの再会で覚えていることは？"},
+  {c:"家族・友達",t:"家族で一緒に観る番組は？"},
+  {c:"家族・友達",t:"友達との恒例イベントは？"},
+  {c:"家族・友達",t:"連絡はマメに取る方？"},
+  {c:"家族・友達",t:"親から受け継いだものは？"},
+  {c:"家族・友達",t:"人を笑わせるのは得意？"},
+  {c:"家族・友達",t:"大切にしている人間関係は？"},
+  {c:"家族・友達",t:"友達と呼べるのは何人くらい？"},
+  {c:"家族・友達",t:"家族に内緒の楽しみはある？"},
 
-  // 9. 人間関係と健康 (35)
-  {c:"人間関係と健康",t:"孤独は健康に影響すると思いますか？"},
-  {c:"人間関係と健康",t:"家族との食事の時間は大切にしていますか？"},
-  {c:"人間関係と健康",t:"交流会に参加する目的は何ですか？"},
-  {c:"人間関係と健康",t:"良い人間関係が健康寿命に影響すると思いますか？"},
-  {c:"人間関係と健康",t:"職場のストレスと人間関係は密接だと思いますか？"},
-  {c:"人間関係と健康",t:"パートナーとの健康習慣の共有はありますか？"},
-  {c:"人間関係と健康",t:"友達と運動する約束はしたことがありますか？"},
-  {c:"人間関係と健康",t:"コミュニケーションが苦手だと感じることはありますか？"},
-  {c:"人間関係と健康",t:"おしゃべりはストレス解消になりますか？"},
-  {c:"人間関係と健康",t:"人に親切にすると幸福度が上がると思いますか？"},
-  {c:"人間関係と健康",t:"ボランティア活動に興味はありますか？"},
-  {c:"人間関係と健康",t:"SNSの繋がりとリアルの繋がり、どちらが大切ですか？"},
-  {c:"人間関係と健康",t:"地域のコミュニティに参加していますか？"},
-  {c:"人間関係と健康",t:"ハグの健康効果を知っていますか？"},
-  {c:"人間関係と健康",t:"ありがとうを1日何回言っていますか？"},
-  {c:"人間関係と健康",t:"一緒にいるだけで元気になる人はいますか？"},
-  {c:"人間関係と健康",t:"傾聴（聴く力）を意識していますか？"},
-  {c:"人間関係と健康",t:"笑顔で接することを心がけていますか？"},
-  {c:"人間関係と健康",t:"共食（一緒に食べる）の良さを感じたことは？"},
-  {c:"人間関係と健康",t:"世代を超えた交流は健康に良いと思いますか？"},
-  {c:"人間関係と健康",t:"ペットとの関係で健康になった実感はありますか？"},
-  {c:"人間関係と健康",t:"夫婦や家族で健康目標を共有していますか？"},
-  {c:"人間関係と健康",t:"友人と健康について話すことはありますか？"},
-  {c:"人間関係と健康",t:"お互いを褒め合う習慣はありますか？"},
-  {c:"人間関係と健康",t:"人に相談されると嬉しいですか？"},
-  {c:"人間関係と健康",t:"チームワークと健康の関連を感じたことは？"},
-  {c:"人間関係と健康",t:"「おかえり」と言ってくれる人はいますか？"},
-  {c:"人間関係と健康",t:"一人暮らしで健康管理が難しいと感じたことは？"},
-  {c:"人間関係と健康",t:"他人と比較することでストレスを感じた経験は？"},
-  {c:"人間関係と健康",t:"子どもの健康教育で大事だと思うことは？"},
-  {c:"人間関係と健康",t:"同僚と一緒に健康活動をしたことはありますか？"},
-  {c:"人間関係と健康",t:"感謝を伝えることで自分も健康になると感じますか？"},
-  {c:"人間関係と健康",t:"助けを求めることは得意ですか？"},
-  {c:"人間関係と健康",t:"誰かと一緒に料理をする機会はありますか？"},
-  {c:"人間関係と健康",t:"健康仲間を作りたいと思いますか？"},
+  // 9. 日常・暮らし (40)
+  {c:"日常・暮らし",t:"朝起きて最初にすることは？"},
+  {c:"日常・暮らし",t:"寝る前のルーティンは？"},
+  {c:"日常・暮らし",t:"休みの日の朝は何時に起きる？"},
+  {c:"日常・暮らし",t:"お風呂は朝派？夜派？"},
+  {c:"日常・暮らし",t:"部屋の好きな場所は？"},
+  {c:"日常・暮らし",t:"掃除はこまめにする派？"},
+  {c:"日常・暮らし",t:"一人の時間は何をして過ごす？"},
+  {c:"日常・暮らし",t:"ストレス解消法は？"},
+  {c:"日常・暮らし",t:"財布の中身は整理してる？"},
+  {c:"日常・暮らし",t:"スマホは1日どれくらい見る？"},
+  {c:"日常・暮らし",t:"通勤・通学のお供は？"},
+  {c:"日常・暮らし",t:"早起きは得意？"},
+  {c:"日常・暮らし",t:"家でのリラックスタイムは？"},
+  {c:"日常・暮らし",t:"冷蔵庫の中は整っている方？"},
+  {c:"日常・暮らし",t:"よく行くお店は？"},
+  {c:"日常・暮らし",t:"寝具へのこだわりはある？"},
+  {c:"日常・暮らし",t:"朝食は食べる派？"},
+  {c:"日常・暮らし",t:"部屋着のこだわりは？"},
+  {c:"日常・暮らし",t:"いつも持ち歩いている必需品は？"},
+  {c:"日常・暮らし",t:"家事で一番好きなのは？"},
+  {c:"日常・暮らし",t:"苦手な家事は？"},
+  {c:"日常・暮らし",t:"季節の模様替えはする？"},
+  {c:"日常・暮らし",t:"お気に入りのマグカップはある？"},
+  {c:"日常・暮らし",t:"家計簿はつけている？"},
+  {c:"日常・暮らし",t:"朝のニュースは見る？"},
+  {c:"日常・暮らし",t:"1日の中で一番好きな時間は？"},
+  {c:"日常・暮らし",t:"リモコンの定位置は決まってる？"},
+  {c:"日常・暮らし",t:"買い物は週に何回？"},
+  {c:"日常・暮らし",t:"観葉植物は育てている？"},
+  {c:"日常・暮らし",t:"アロマや香りものは使う？"},
+  {c:"日常・暮らし",t:"鞄の中身は多い方？"},
+  {c:"日常・暮らし",t:"玄関にこだわりはある？"},
+  {c:"日常・暮らし",t:"寝つきは良い方？"},
+  {c:"日常・暮らし",t:"朝の準備にかかる時間は？"},
+  {c:"日常・暮らし",t:"部屋は片付いている方？"},
+  {c:"日常・暮らし",t:"雨音は好き？"},
+  {c:"日常・暮らし",t:"日課にしていることは？"},
+  {c:"日常・暮らし",t:"今日のテンションを天気でいうと？"},
+  {c:"日常・暮らし",t:"枕は高め？低め？"},
+  {c:"日常・暮らし",t:"休日のお昼ごはんはどうしてる？"},
 
-  // 10. テクノロジーと健康 (30)
-  {c:"テクノロジーと健康",t:"健康管理アプリを使っていますか？"},
-  {c:"テクノロジーと健康",t:"ウェアラブルデバイスを持っていますか？"},
-  {c:"テクノロジーと健康",t:"AIを使った健康管理に興味はありますか？"},
-  {c:"テクノロジーと健康",t:"オンラインフィットネスを試したことはありますか？"},
-  {c:"テクノロジーと健康",t:"食事管理アプリでおすすめはありますか？"},
-  {c:"テクノロジーと健康",t:"歩数計を毎日チェックしていますか？"},
-  {c:"テクノロジーと健康",t:"テレワークの健康課題はありますか？"},
-  {c:"テクノロジーと健康",t:"VRフィットネスに興味はありますか？"},
-  {c:"テクノロジーと健康",t:"スマホの使いすぎによる体の不調はありますか？"},
-  {c:"テクノロジーと健康",t:"遠隔医療を利用したことはありますか？"},
-  {c:"テクノロジーと健康",t:"健康データの管理は自分でしていますか？"},
-  {c:"テクノロジーと健康",t:"電子体温計と水銀体温計、どちらが好きですか？"},
-  {c:"テクノロジーと健康",t:"スマート体重計を使っていますか？"},
-  {c:"テクノロジーと健康",t:"瞑想アプリを使ったことはありますか？"},
-  {c:"テクノロジーと健康",t:"YouTubeの健康チャンネルでおすすめは？"},
-  {c:"テクノロジーと健康",t:"ポッドキャストで健康番組を聴いていますか？"},
-  {c:"テクノロジーと健康",t:"電子書籍と紙の本、目に優しいのはどちらだと思いますか？"},
-  {c:"テクノロジーと健康",t:"スマートウォッチの心拍数機能を見ていますか？"},
-  {c:"テクノロジーと健康",t:"血圧計アプリの精度はどう思いますか？"},
-  {c:"テクノロジーと健康",t:"ロボット掃除機で生活は楽になりましたか？"},
-  {c:"テクノロジーと健康",t:"スマート照明で睡眠改善を試したことはありますか？"},
-  {c:"テクノロジーと健康",t:"自動調理家電は健康に役立っていますか？"},
-  {c:"テクノロジーと健康",t:"ゲームは健康に良い面があると思いますか？"},
-  {c:"テクノロジーと健康",t:"AI健康相談サービスを使ったことはありますか？"},
-  {c:"テクノロジーと健康",t:"電磁波と健康の関係を気にしたことはありますか？"},
-  {c:"テクノロジーと健康",t:"お気に入りのヘルスケアガジェットはありますか？"},
-  {c:"テクノロジーと健康",t:"テクノロジーの進化で健康管理は楽になりましたか？"},
-  {c:"テクノロジーと健康",t:"健康情報をネットで調べすぎてしまうことは？"},
-  {c:"テクノロジーと健康",t:"ChatGPTなどのAIに健康相談をしたことはありますか？"},
-  {c:"テクノロジーと健康",t:"今後期待する健康テクノロジーはありますか？"},
+  // 10. もしも・空想 (40)
+  {c:"もしも・空想",t:"宝くじで3億円当たったら？"},
+  {c:"もしも・空想",t:"無人島に一つだけ持っていくなら？"},
+  {c:"もしも・空想",t:"透明人間になれたら何をする？"},
+  {c:"もしも・空想",t:"過去か未来、どちらに行きたい？"},
+  {c:"もしも・空想",t:"一日だけ別人になれるなら誰？"},
+  {c:"もしも・空想",t:"空を飛べたらどこへ行く？"},
+  {c:"もしも・空想",t:"動物になれるとしたら何？"},
+  {c:"もしも・空想",t:"一つだけ願いが叶うなら？"},
+  {c:"もしも・空想",t:"どんな超能力が欲しい？"},
+  {c:"もしも・空想",t:"100万円を1日で使うなら？"},
+  {c:"もしも・空想",t:"タイムマシンで会いたい人は？"},
+  {c:"もしも・空想",t:"生まれ変わるなら何になりたい？"},
+  {c:"もしも・空想",t:"1週間の休みがあったら何をする？"},
+  {c:"もしも・空想",t:"言葉が全部通じるなら誰と話したい？"},
+  {c:"もしも・空想",t:"一生分の○○が無料なら何がいい？"},
+  {c:"もしも・空想",t:"過去の自分に一言かけるなら？"},
+  {c:"もしも・空想",t:"未来の自分に聞いてみたいことは？"},
+  {c:"もしも・空想",t:"魔法が一つ使えるなら？"},
+  {c:"もしも・空想",t:"どんな家に住んでみたい？"},
+  {c:"もしも・空想",t:"有名になるなら何で有名になりたい？"},
+  {c:"もしも・空想",t:"一日が48時間あったら何をする？"},
+  {c:"もしも・空想",t:"どこでもドアで最初に行く場所は？"},
+  {c:"もしも・空想",t:"動物と話せたら何を聞く？"},
+  {c:"もしも・空想",t:"別の時代に生まれるなら？"},
+  {c:"もしも・空想",t:"名前を変えられるなら何にする？"},
+  {c:"もしも・空想",t:"もし宇宙旅行に行けたら？"},
+  {c:"もしも・空想",t:"体力が無限なら何をしたい？"},
+  {c:"もしも・空想",t:"一つだけ得意なことが手に入るなら？"},
+  {c:"もしも・空想",t:"食べても太らないなら何を食べる？"},
+  {c:"もしも・空想",t:"もし若返れるなら何歳に戻る？"},
+  {c:"もしも・空想",t:"完全に自由な一日、何時に起きる？"},
+  {c:"もしも・空想",t:"大金持ちになったら住む場所は？"},
+  {c:"もしも・空想",t:"一生同じ服でいいなら何を着る？"},
+  {c:"もしも・空想",t:"もし他の国に住むなら？"},
+  {c:"もしも・空想",t:"子どもの頃の夢を今から叶えるなら？"},
+  {c:"もしも・空想",t:"ロボットに任せたい家事は？"},
+  {c:"もしも・空想",t:"理想の休日を自由に描くと？"},
+  {c:"もしも・空想",t:"今すぐワープできるなら行きたい場所は？"},
+  {c:"もしも・空想",t:"未来の発明で欲しいものは？"},
+  {c:"もしも・空想",t:"自分の人生が映画になったら主演は誰？"},
 
-  // 11. 季節・環境と健康 (30)
-  {c:"季節・環境と健康",t:"春先の体調不良を感じたことはありますか？"},
-  {c:"季節・環境と健康",t:"梅雨の時期に体調が悪くなりますか？"},
-  {c:"季節・環境と健康",t:"夏の暑さ対策で意識していることは？"},
-  {c:"季節・環境と健康",t:"秋の食欲の変化を感じますか？"},
-  {c:"季節・環境と健康",t:"冬の乾燥対策はしていますか？"},
-  {c:"季節・環境と健康",t:"気圧の変化で体調が変わりますか？"},
-  {c:"季節・環境と健康",t:"花粉症の時期は辛いですか？"},
-  {c:"季節・環境と健康",t:"紫外線が一番強い時期を知っていますか？"},
-  {c:"季節・環境と健康",t:"インフルエンザの予防法は何ですか？"},
-  {c:"季節・環境と健康",t:"寒暖差アレルギーを経験したことはありますか？"},
-  {c:"季節・環境と健康",t:"PM2.5を気にしていますか？"},
-  {c:"季節・環境と健康",t:"黄砂の時期にマスクをしますか？"},
-  {c:"季節・環境と健康",t:"温暖化が健康に影響すると思いますか？"},
-  {c:"季節・環境と健康",t:"冬の朝にすぐ布団から出られますか？"},
-  {c:"季節・環境と健康",t:"夏至と冬至で体調の変化を感じますか？"},
-  {c:"季節・環境と健康",t:"森の中を歩くと気分が良くなりますか？"},
-  {c:"季節・環境と健康",t:"海の近くにいると健康的になる気がしますか？"},
-  {c:"季節・環境と健康",t:"都会と田舎、健康に良いのはどちらだと思いますか？"},
-  {c:"季節・環境と健康",t:"騒音がストレスになったことはありますか？"},
-  {c:"季節・環境と健康",t:"自然災害への備えはしていますか？"},
-  {c:"季節・環境と健康",t:"食中毒予防で気をつけていることは？"},
-  {c:"季節・環境と健康",t:"季節ごとの旬の食材を楽しんでいますか？"},
-  {c:"季節・環境と健康",t:"天気予報を健康管理に活用していますか？"},
-  {c:"季節・環境と健康",t:"台風の前に頭痛がすることはありますか？"},
-  {c:"季節・環境と健康",t:"日照時間が短い時期に気分が沈むことは？"},
-  {c:"季節・環境と健康",t:"湿度が高い日にだるくなることはありますか？"},
-  {c:"季節・環境と健康",t:"秋の夜長を健康的に過ごす方法は？"},
-  {c:"季節・環境と健康",t:"冬のヒートショック対策は知っていますか？"},
-  {c:"季節・環境と健康",t:"水害時の衛生管理を考えたことはありますか？"},
-  {c:"季節・環境と健康",t:"理想の住環境（健康の観点から）はどこですか？"},
+  // 11. 好き・こだわり (30)
+  {c:"好き・こだわり",t:"これだけは譲れないこだわりは？"},
+  {c:"好き・こだわり",t:"好きな色は？"},
+  {c:"好き・こだわり",t:"集中できる場所は？"},
+  {c:"好き・こだわり",t:"テンションが上がる瞬間は？"},
+  {c:"好き・こだわり",t:"ついやってしまう癖は？"},
+  {c:"好き・こだわり",t:"好きな香りは？"},
+  {c:"好き・こだわり",t:"好きな数字はある？"},
+  {c:"好き・こだわり",t:"朝に欠かせないものは？"},
+  {c:"好き・こだわり",t:"好きな言葉は？"},
+  {c:"好き・こだわり",t:"ちょっとした贅沢といえば？"},
+  {c:"好き・こだわり",t:"苦手な音はある？"},
+  {c:"好き・こだわり",t:"ご褒美に買うものは？"},
+  {c:"好き・こだわり",t:"好きな天気は？"},
+  {c:"好き・こだわり",t:"好きな時間帯は？"},
+  {c:"好き・こだわり",t:"思わず集めてしまうものは？"},
+  {c:"好き・こだわり",t:"好きな食感は？"},
+  {c:"好き・こだわり",t:"落ち着く場所は？"},
+  {c:"好き・こだわり",t:"こだわりの持ち物は？"},
+  {c:"好き・こだわり",t:"好きな乗り物は？"},
+  {c:"好き・こだわり",t:"リラックスできる音は？"},
+  {c:"好き・こだわり",t:"好きな季節の行事は？"},
+  {c:"好き・こだわり",t:"つい買ってしまうジャンルは？"},
+  {c:"好き・こだわり",t:"好きな動物は？"},
+  {c:"好き・こだわり",t:"好きな花は？"},
+  {c:"好き・こだわり",t:"テンションが上がる音楽は？"},
+  {c:"好き・こだわり",t:"お気に入りの場所は？"},
+  {c:"好き・こだわり",t:"これがないと落ち着かないものは？"},
+  {c:"好き・こだわり",t:"自分へのご褒美の決め方は？"},
+  {c:"好き・こだわり",t:"好きな飲み物は？"},
+  {c:"好き・こだわり",t:"見ていて飽きないものは？"},
 
-  // 12. 健康の哲学・価値観 (30)
-  {c:"健康の哲学・価値観",t:"あなたにとって「健康」とは何ですか？"},
-  {c:"健康の哲学・価値観",t:"健康寿命を延ばすために一番大切なことは？"},
-  {c:"健康の哲学・価値観",t:"100歳まで生きたいと思いますか？"},
-  {c:"健康の哲学・価値観",t:"健康は自己責任だと思いますか？"},
-  {c:"健康の哲学・価値観",t:"予防医学と治療医学、どちらが大事だと思いますか？"},
-  {c:"健康の哲学・価値観",t:"お金と健康、どちらが大事だと思いますか？"},
-  {c:"健康の哲学・価値観",t:"未病という概念をどう思いますか？"},
-  {c:"健康の哲学・価値観",t:"西洋医学と東洋医学、興味があるのはどちらですか？"},
-  {c:"健康の哲学・価値観",t:"健康情報で振り回された経験はありますか？"},
-  {c:"健康の哲学・価値観",t:"「病は気から」という言葉を信じますか？"},
-  {c:"健康の哲学・価値観",t:"自分の体の声を聴くとはどういうことだと思いますか？"},
-  {c:"健康の哲学・価値観",t:"完璧な健康管理は可能だと思いますか？"},
-  {c:"健康の哲学・価値観",t:"好きなことをするのが一番の健康法だと思いますか？"},
-  {c:"健康の哲学・価値観",t:"健康のために我慢することは必要だと思いますか？"},
-  {c:"健康の哲学・価値観",t:"ゆるく続けることの大切さを感じたことは？"},
-  {c:"健康の哲学・価値観",t:"食事を楽しむことも健康の一部だと思いますか？"},
-  {c:"健康の哲学・価値観",t:"年齢に応じた健康法があると思いますか？"},
-  {c:"健康の哲学・価値観",t:"若い頃にもっと気をつけておけばと思うことは？"},
-  {c:"健康の哲学・価値観",t:"子どもに伝えたい健康の知恵はありますか？"},
-  {c:"健康の哲学・価値観",t:"人生で一番大事にしている健康習慣は？"},
-  {c:"健康の哲学・価値観",t:"健康オタクだと思いますか？"},
-  {c:"健康の哲学・価値観",t:"ストイックと楽しむ、健康管理のバランスは？"},
-  {c:"健康の哲学・価値観",t:"幸福感と健康は比例すると思いますか？"},
-  {c:"健康の哲学・価値観",t:"日本人の平均寿命が長い理由は何だと思いますか？"},
-  {c:"健康の哲学・価値観",t:"「足るを知る」は健康にも当てはまると思いますか？"},
-  {c:"健康の哲学・価値観",t:"10年後の健康のために今日できることは？"},
-  {c:"健康の哲学・価値観",t:"人生100年時代をどう健康に生きたいですか？"},
-  {c:"健康の哲学・価値観",t:"「まあいいか」と思えることは健康に良いと思いますか？"},
-  {c:"健康の哲学・価値観",t:"自分を大切にするとはどういうことだと思いますか？"},
-  {c:"健康の哲学・価値観",t:"今日この交流会で健康について話したいことは何ですか？"}
+  // 12. ペット・動物 (25)
+  {c:"ペット・動物",t:"犬派？猫派？"},
+  {c:"ペット・動物",t:"ペットを飼ったことはある？"},
+  {c:"ペット・動物",t:"飼ってみたい動物は？"},
+  {c:"ペット・動物",t:"動物園で一番好きな動物は？"},
+  {c:"ペット・動物",t:"ペットに付けたい名前は？"},
+  {c:"ペット・動物",t:"動物のかわいい仕草で好きなのは？"},
+  {c:"ペット・動物",t:"水族館で見たい生き物は？"},
+  {c:"ペット・動物",t:"もし動物と暮らすなら？"},
+  {c:"ペット・動物",t:"動物にまつわる思い出は？"},
+  {c:"ペット・動物",t:"飼っているペットの自慢は？"},
+  {c:"ペット・動物",t:"鳥や魚を飼ったことは？"},
+  {c:"ペット・動物",t:"動物の鳴きまねは得意？"},
+  {c:"ペット・動物",t:"散歩中によく見かける動物は？"},
+  {c:"ペット・動物",t:"動物のドキュメンタリーは観る？"},
+  {c:"ペット・動物",t:"一番強いと思う動物は？"},
+  {c:"ペット・動物",t:"かわいいと思う虫はいる？"},
+  {c:"ペット・動物",t:"ペットと旅行に行ってみたい？"},
+  {c:"ペット・動物",t:"動物カフェに行ったことは？"},
+  {c:"ペット・動物",t:"子どもの頃に飼っていた生き物は？"},
+  {c:"ペット・動物",t:"もしペットと話せたら何を聞く？"},
+  {c:"ペット・動物",t:"動物の赤ちゃんで好きなのは？"},
+  {c:"ペット・動物",t:"ふれあい体験をしたことは？"},
+  {c:"ペット・動物",t:"飼うのが大変そうな動物は？"},
+  {c:"ペット・動物",t:"動物に癒された経験は？"},
+  {c:"ペット・動物",t:"一番好きな動物の特徴は？"},
+
+  // 13. おしゃれ・美容 (25)
+  {c:"おしゃれ・美容",t:"好きなファッションのテイストは？"},
+  {c:"おしゃれ・美容",t:"服を買うときの決め手は？"},
+  {c:"おしゃれ・美容",t:"お気に入りのアイテムは？"},
+  {c:"おしゃれ・美容",t:"おしゃれが一番楽しい季節は？"},
+  {c:"おしゃれ・美容",t:"靴は何足くらい持っている？"},
+  {c:"おしゃれ・美容",t:"何系の色の服が多い？"},
+  {c:"おしゃれ・美容",t:"アクセサリーは付ける派？"},
+  {c:"おしゃれ・美容",t:"美容で気をつけていることは？"},
+  {c:"おしゃれ・美容",t:"朝の身支度にかける時間は？"},
+  {c:"おしゃれ・美容",t:"鞄の中のこだわりは？"},
+  {c:"おしゃれ・美容",t:"リラックスデーのファッションは？"},
+  {c:"おしゃれ・美容",t:"お気に入りの香りやケアは？"},
+  {c:"おしゃれ・美容",t:"髪型のこだわりは？"},
+  {c:"おしゃれ・美容",t:"服はネット派？店舗派？"},
+  {c:"おしゃれ・美容",t:"一番高い買い物だった服は？"},
+  {c:"おしゃれ・美容",t:"流行は取り入れる派？"},
+  {c:"おしゃれ・美容",t:"お風呂上がりのケアは？"},
+  {c:"おしゃれ・美容",t:"帽子やメガネは使う？"},
+  {c:"おしゃれ・美容",t:"季節ごとの定番コーデは？"},
+  {c:"おしゃれ・美容",t:"衣替えで手放す基準は？"},
+  {c:"おしゃれ・美容",t:"真似したい人のスタイルは？"},
+  {c:"おしゃれ・美容",t:"自分に似合うと思う色は？"},
+  {c:"おしゃれ・美容",t:"履き心地重視？見た目重視？"},
+  {c:"おしゃれ・美容",t:"おしゃれで一番こだわる部分は？"},
+  {c:"おしゃれ・美容",t:"明日着る服はもう決めてる？"},
+
+  // 14. テック・ガジェット (25)
+  {c:"テック・ガジェット",t:"スマホは何を使ってる？"},
+  {c:"テック・ガジェット",t:"一番使うアプリは？"},
+  {c:"テック・ガジェット",t:"買ってよかったガジェットは？"},
+  {c:"テック・ガジェット",t:"スマホの待ち受け画面は？"},
+  {c:"テック・ガジェット",t:"便利だと思う家電は？"},
+  {c:"テック・ガジェット",t:"SNSは何を使ってる？"},
+  {c:"テック・ガジェット",t:"充電は何%で焦る？"},
+  {c:"テック・ガジェット",t:"パソコンとスマホ、どっちをよく使う？"},
+  {c:"テック・ガジェット",t:"今いちばん欲しいガジェットは？"},
+  {c:"テック・ガジェット",t:"写真はスマホ？カメラ？"},
+  {c:"テック・ガジェット",t:"イヤホンは有線派？無線派？"},
+  {c:"テック・ガジェット",t:"スマホのホーム画面は整理してる？"},
+  {c:"テック・ガジェット",t:"キャッシュレス派？現金派？"},
+  {c:"テック・ガジェット",t:"動画配信サービスは使ってる？"},
+  {c:"テック・ガジェット",t:"ロボット掃除機は気になる？"},
+  {c:"テック・ガジェット",t:"一日のスクリーンタイムは？"},
+  {c:"テック・ガジェット",t:"ゲーム機は持ってる？"},
+  {c:"テック・ガジェット",t:"最新機種はすぐ買う派？"},
+  {c:"テック・ガジェット",t:"通知はオン派？オフ派？"},
+  {c:"テック・ガジェット",t:"音声アシスタントは使う？"},
+  {c:"テック・ガジェット",t:"スマートウォッチは使ってる？"},
+  {c:"テック・ガジェット",t:"お気に入りのウェブサイトは？"},
+  {c:"テック・ガジェット",t:"機械は得意な方？"},
+  {c:"テック・ガジェット",t:"充電器は何個持ってる？"},
+  {c:"テック・ガジェット",t:"あると便利だと思う発明は？"},
+
+  // 15. お金・買い物 (25)
+  {c:"お金・買い物",t:"買い物はネット派？店舗派？"},
+  {c:"お金・買い物",t:"つい買ってしまうものは？"},
+  {c:"お金・買い物",t:"最近の一番の買い物は？"},
+  {c:"お金・買い物",t:"節約のために工夫していることは？"},
+  {c:"お金・買い物",t:"ご褒美にお金を使うなら？"},
+  {c:"お金・買い物",t:"ポイントは貯める派？"},
+  {c:"お金・買い物",t:"衝動買いしたことはある？"},
+  {c:"お金・買い物",t:"買って後悔したものは？"},
+  {c:"お金・買い物",t:"セールには行く派？"},
+  {c:"お金・買い物",t:"お財布のこだわりは？"},
+  {c:"お金・買い物",t:"値段より質を重視する？"},
+  {c:"お金・買い物",t:"これにはお金をかけたいものは？"},
+  {c:"お金・買い物",t:"買い物リストは作る派？"},
+  {c:"お金・買い物",t:"貯金は得意？"},
+  {c:"お金・買い物",t:"もらって嬉しいプレゼントは？"},
+  {c:"お金・買い物",t:"コスパ重視のものは？"},
+  {c:"お金・買い物",t:"ふるさと納税はしてる？"},
+  {c:"お金・買い物",t:"月に何回買い物に行く？"},
+  {c:"お金・買い物",t:"高くても買う価値があると思うものは？"},
+  {c:"お金・買い物",t:"お小遣いの使い道は？"},
+  {c:"お金・買い物",t:"中古品は買う派？"},
+  {c:"お金・買い物",t:"衝動買いしてよかったものは？"},
+  {c:"お金・買い物",t:"プレゼントは何を選ぶ？"},
+  {c:"お金・買い物",t:"キャッシュレス決済は何派？"},
+  {c:"お金・買い物",t:"これだけはケチらないものは？"},
+
+  // 16. 自分のこと・性格 (30)
+  {c:"自分のこと・性格",t:"自分の長所は？"},
+  {c:"自分のこと・性格",t:"自分を一言で表すと？"},
+  {c:"自分のこと・性格",t:"朝型？夜型？"},
+  {c:"自分のこと・性格",t:"のんびり派？せっかち派？"},
+  {c:"自分のこと・性格",t:"楽観的？慎重派？"},
+  {c:"自分のこと・性格",t:"自分の口ぐせは？"},
+  {c:"自分のこと・性格",t:"人見知りする方？"},
+  {c:"自分のこと・性格",t:"計画を立てる派？流れに任せる派？"},
+  {c:"自分のこと・性格",t:"最近笑ったことは？"},
+  {c:"自分のこと・性格",t:"落ち込んだときの立ち直り方は？"},
+  {c:"自分のこと・性格",t:"自分の意外な一面は？"},
+  {c:"自分のこと・性格",t:"テンションが上がるのはどんな時？"},
+  {c:"自分のこと・性格",t:"子どもの頃と変わらない部分は？"},
+  {c:"自分のこと・性格",t:"自分にキャッチコピーをつけると？"},
+  {c:"自分のこと・性格",t:"一番リラックスできる瞬間は？"},
+  {c:"自分のこと・性格",t:"集中力は続く方？"},
+  {c:"自分のこと・性格",t:"周りからどんな人だと言われる？"},
+  {c:"自分のこと・性格",t:"自分にご褒美をあげるとしたら？"},
+  {c:"自分のこと・性格",t:"大事にしている価値観は？"},
+  {c:"自分のこと・性格",t:"直したいと思う癖は？"},
+  {c:"自分のこと・性格",t:"ストレスはためる方？"},
+  {c:"自分のこと・性格",t:"自分の好きなところは？"},
+  {c:"自分のこと・性格",t:"緊張するのはどんな時？"},
+  {c:"自分のこと・性格",t:"最近頑張ったことは？"},
+  {c:"自分のこと・性格",t:"一人が好き？みんなが好き？"},
+  {c:"自分のこと・性格",t:"自分の名前は気に入ってる？"},
+  {c:"自分のこと・性格",t:"感動しやすい方？"},
+  {c:"自分のこと・性格",t:"今年一番の出来事は？"},
+  {c:"自分のこと・性格",t:"これからの目標は？"},
+  {c:"自分のこと・性格",t:"自分を動物に例えると？"}
 ];
 
 // Categories
@@ -952,7 +828,7 @@ function draw() {
   const pool = getPool();
   if (pool.length === 0) {
     const area = document.getElementById('resultArea');
-    area.innerHTML = `<div class="result-text" style="font-size:.9rem;color:var(--gold-400)">すべてのテーマが出ました！<br>履歴をクリアしてください</div>`;
+    area.innerHTML = `<div class="result-text" style="font-size:.95rem;color:var(--caramel-d)">このカテゴリのテーマは出尽くしました！<br>リセットしてもう一度どうぞ ☕</div>`;
     return;
   }
   spinning = true;
@@ -1018,11 +894,11 @@ function updateHistory() {
 function clearHistory() {
   history = [];
   document.getElementById('historySection').style.display = 'none';
-  document.getElementById('resultArea').innerHTML = `<div class="result-text idle">テーマを引いてみましょう</div>`;
+  document.getElementById('resultArea').innerHTML = `<div class="result-text idle">今日は何を話そう？</div>`;
 }
 
 function launchConfetti() {
-  const colors = ['#10b981','#34d399','#6ee7b7','#d4a853','#e2c07c','#f0dca8'];
+  const colors = ['#cba16b','#b98a4f','#c4a484','#e8d9c4','#9c7a5b','#f3e9dc'];
   for (let i = 0; i < 30; i++) {
     const c = document.createElement('div');
     c.className = 'confetti-piece';
